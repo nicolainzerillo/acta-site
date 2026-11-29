@@ -453,19 +453,20 @@
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: 12px;
-    padding: 15px 18px;
+    padding: 16px 20px;
     box-shadow: var(--shadow-sm);
   }
   .faq-item summary {
     list-style: none;
     cursor: pointer;
     display: flex;
-    align-items: flex-start;
+    align-items: center;
     justify-content: space-between;
     gap: 12px;
+    min-height: 24px;
     font-size: 14.5px;
     font-weight: 600;
-    line-height: 1.4;
+    line-height: 1.35;
     color: var(--text-strong);
   }
   .faq-item summary::-webkit-details-marker {
@@ -760,25 +761,25 @@
         <h3 class="faq-heading" data-i18n="faq_heading">Domande frequenti e risoluzione rapida</h3>
         <div class="faq-list">
           <details class="faq-item">
-            <summary data-i18n="faq1_q">Perché una finestra avviata come Amministratore non viene catturata?</summary>
+            <summary data-i18n="faq1_q">Perché le finestre Amministratore sono escluse?</summary>
             <p data-i18n="faq1_a">
               Windows protegge le finestre con privilegi elevati tramite UIPI (User Interface Privilege Isolation) per impedire ad altre applicazioni di leggere o interagire con processi di sistema. Acta rispetta integralmente questa barriera di sicurezza.
             </p>
           </details>
           <details class="faq-item">
-            <summary data-i18n="faq2_q">Dove sono salvate le mie registrazioni e i file esportati?</summary>
+            <summary data-i18n="faq2_q">Dove sono salvate le mie registrazioni?</summary>
             <p data-i18n="faq2_a">
               Tutto resta esclusivamente sul tuo PC, nella cartella predefinita <code>~/Acta_SOP</code>. Puoi scegliere un'altra cartella in qualsiasi momento dal link <strong>Cambia cartella</strong> in basso su Acta Home.
             </p>
           </details>
           <details class="faq-item">
-            <summary data-i18n="faq3_q">Come posso inviare una segnalazione tecnica utile?</summary>
+            <summary data-i18n="faq3_q">Come posso inviare una segnalazione utile?</summary>
             <p data-i18n="faq3_a">
               Apri <strong>Info</strong> in basso a destra su Acta Home e clicca <strong>Copia info di sistema</strong> (copia solo versione, Windows, monitor e stato OCR - nessun dato personale). Se si è verificato un errore, puoi anche consultare i log locali in <strong>Info -&gt; Diagnostica</strong> (<code>%LOCALAPPDATA%\Acta\logs</code>).
             </p>
           </details>
           <details class="faq-item">
-            <summary data-i18n="faq4_q">Il controllo privacy non ha oscurato un dato (o ha creato un falso positivo): cosa faccio?</summary>
+            <summary data-i18n="faq4_q">Come gestisco i dati del controllo privacy?</summary>
             <p data-i18n="faq4_a">
               In Acta Studio puoi sempre aggiungere o rimuovere manualmente qualsiasi riquadro con <strong>Oscura dato</strong> prima di esportare. Per aiutarci a migliorare il rilevamento, segnalaci solo il <em>formato</em> del dato (es. <code>AB-123456</code>), mai dati reali o screenshot riservati.
             </p>
@@ -852,13 +853,13 @@
       contact_email: "Scrivi via email",
       contact_privacy: "Informativa sulla privacy",
       faq_heading: "Domande frequenti e risoluzione rapida",
-      faq1_q: "Perché una finestra avviata come Amministratore non viene catturata?",
+      faq1_q: "Perché le finestre Amministratore sono escluse?",
       faq1_a: "Windows protegge le finestre con privilegi elevati tramite UIPI (User Interface Privilege Isolation) per impedire ad altre applicazioni di leggere o interagire con processi di sistema. Acta rispetta integralmente questa barriera di sicurezza.",
-      faq2_q: "Dove sono salvate le mie registrazioni e i file esportati?",
+      faq2_q: "Dove sono salvate le mie registrazioni?",
       faq2_a: 'Tutto resta esclusivamente sul tuo PC, nella cartella predefinita <code>~/Acta_SOP</code>. Puoi scegliere un\'altra cartella in qualsiasi momento dal link <strong>Cambia cartella</strong> in basso su Acta Home.',
-      faq3_q: "Come posso inviare una segnalazione tecnica utile?",
+      faq3_q: "Come posso inviare una segnalazione utile?",
       faq3_a: 'Apri <strong>Info</strong> in basso a destra su Acta Home e clicca <strong>Copia info di sistema</strong> (copia solo versione, Windows, monitor e stato OCR - nessun dato personale). Se si è verificato un errore, puoi anche consultare i log locali in <strong>Info -&gt; Diagnostica</strong> (<code>%LOCALAPPDATA%\\Acta\\logs</code>).',
-      faq4_q: "Il controllo privacy non ha oscurato un dato (o ha creato un falso positivo): cosa faccio?",
+      faq4_q: "Come gestisco i dati del controllo privacy?",
       faq4_a: 'In Acta Studio puoi sempre aggiungere o rimuovere manualmente qualsiasi riquadro con <strong>Oscura dato</strong> prima di esportare. Per aiutarci a migliorare il rilevamento, segnalaci solo il <em>formato</em> del dato (es. <code>AB-123456</code>), mai dati reali o screenshot riservati.',
       footer_privacy: "Informativa sulla privacy (IT / EN)",
       footer_issues: "Segnalazioni (GitHub)",
@@ -934,11 +935,11 @@
       faq_heading: "Frequently asked questions and quick help",
       faq1_q: "Why are Administrator windows not captured?",
       faq1_a: "Windows protects elevated windows through UIPI (User Interface Privilege Isolation) to prevent standard apps from reading or interacting with elevated processes. Acta fully respects this security boundary.",
-      faq2_q: "Where are my recordings and exported files stored?",
+      faq2_q: "Where are my recordings and exports stored?",
       faq2_a: 'Everything stays strictly on your PC in the default <code>~/Acta_SOP</code> folder. You can choose a different folder anytime using <strong>Change folder</strong> at the bottom of Acta Home.',
       faq3_q: "How do I send a helpful bug report?",
       faq3_a: 'Click <strong>Info</strong> in the bottom-right corner of Acta Home and choose <strong>Copy system info</strong> (copies only app version, Windows build, display layout, and OCR status - no personal data). If an error occurred, local logs are under <strong>Info -&gt; Diagnostics</strong> (<code>%LOCALAPPDATA%\\Acta\\logs</code>).',
-      faq4_q: "Privacy check missed an item (or flagged a false positive) - what should I do?",
+      faq4_q: "What if Privacy check misses or flags a field?",
       faq4_a: 'In Acta Studio you can always add or remove redaction boxes manually with <strong>Blur region</strong> before exporting. To help improve detection, report only the data <em>format</em> (e.g. <code>AB-123456</code>), never real personal data or confidential screenshots.',
       footer_privacy: "Privacy Policy (IT / EN)",
       footer_issues: "Issues (GitHub)",
