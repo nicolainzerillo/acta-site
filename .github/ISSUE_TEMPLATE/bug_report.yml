@@ -1,0 +1,62 @@
+name: "Segnala un problema / Report a bug"
+description: "Segnala un malfunzionamento o un comportamento imprevisto di Acta / Report a bug or unexpected behavior in Acta"
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Grazie per la segnalazione. Puoi scrivere in **italiano** o in **inglese**.
+        *Thank you for reporting. You can write in **English** or **Italian**.*
+
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: "Cosa è successo / What happened"
+      description: "Descrivi in modo chiaro il problema riscontrato e cosa ti aspettavi."
+      placeholder: "Es. Quando clicco su Salva PDF / When clicking Save PDF..."
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: "Come riprodurlo / Steps to reproduce"
+      description: "Passaggi essenziali per riprodurre il problema."
+      placeholder: |
+        1. Avvia registrazione / Start recording
+        2. Clicca su... / Click on...
+        3. Apri Acta Studio / Open Acta Studio
+    validations:
+      required: true
+
+  - type: input
+    id: target-app
+    attributes:
+      label: "Applicazione registrata / Recorded app (optional)"
+      description: "Es. Microsoft Edge, Excel, SAP, gestionale ERP..."
+      placeholder: "Microsoft Edge / Excel / ..."
+    validations:
+      required: false
+
+  - type: textarea
+    id: system-info
+    attributes:
+      label: "Info di sistema / System info (optional)"
+      description: "In Acta Home apri Info -> Copia info di sistema e incolla qui (solo dati tecnici anonimi)."
+      placeholder: |
+        Acta: v2.2.1 (Microsoft Store MSIX)
+        OS: Windows 11 (10.0.26100, AMD64)
+        Lang: it
+        Display: 1 monitor (1920x1080 @100%)
+        OCR: Windows.Media.Ocr
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: privacy-check
+    attributes:
+      label: "Conferma privacy / Privacy reminder"
+      options:
+        - label: "Confermo di non aver incluso dati personali reali, password, IBAN o screenshot riservati / I confirm I did not include real personal data, passwords, or confidential screenshots."
+          required: true

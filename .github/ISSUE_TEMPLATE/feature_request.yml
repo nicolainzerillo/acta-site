@@ -1,0 +1,27 @@
+name: "Suggerisci un miglioramento / Feature request"
+description: "Proponi una nuova funzione o un miglioramento d'uso / Suggest a feature or UX improvement"
+title: "[Idea] "
+labels: ["ux"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Puoi scrivere in **italiano** o in **inglese**. Nota: Acta rimane progettata per funzionare al **100% offline, Zero-Cloud e Zero-Keylogger**.
+        *Write in **English** or **Italian**. Note: Acta is designed to stay **100% offline, Zero-Cloud, and Zero-Keylogger**.*
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: "Quale flusso o problema vuoi migliorare / Workflow or problem"
+      description: "Racconta in quale situazione concreta senti questa esigenza."
+      placeholder: "Quando creo guide per..."
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: "Proposta / Proposed improvement"
+      description: "Come immagini il funzionamento ideale?"
+    validations:
+      required: true

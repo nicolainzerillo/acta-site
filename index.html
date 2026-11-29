@@ -406,7 +406,7 @@
     border-radius: 5px;
   }
 
-  /* Support */
+  /* Support & FAQ */
   .support-box {
     background: var(--surface);
     border: 1px solid var(--border);
@@ -433,6 +433,68 @@
     display: flex;
     flex-wrap: wrap;
     gap: 10px;
+  }
+  .faq-wrap {
+    margin-top: 28px;
+  }
+  .faq-heading {
+    margin: 0 0 14px;
+    font-size: 16.5px;
+    font-weight: 650;
+    color: var(--text-strong);
+  }
+  .faq-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    align-items: start;
+  }
+  .faq-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 15px 18px;
+    box-shadow: var(--shadow-sm);
+  }
+  .faq-item summary {
+    list-style: none;
+    cursor: pointer;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 14.5px;
+    font-weight: 600;
+    line-height: 1.4;
+    color: var(--text-strong);
+  }
+  .faq-item summary::-webkit-details-marker {
+    display: none;
+  }
+  .faq-item summary::after {
+    content: "+";
+    flex: none;
+    font-size: 17px;
+    font-weight: 500;
+    line-height: 1.15;
+    color: var(--muted);
+  }
+  .faq-item[open] summary::after {
+    content: "-";
+    color: var(--accent);
+  }
+  .faq-item p {
+    margin: 10px 0 0;
+    padding-top: 10px;
+    border-top: 1px solid var(--border);
+    font-size: 13.8px;
+    line-height: 1.6;
+    color: var(--text);
+  }
+  @media (max-width: 760px) {
+    .faq-list {
+      grid-template-columns: 1fr;
+    }
   }
 
   /* Footer */
@@ -543,7 +605,7 @@
         <a href="#come-funziona" data-i18n="nav_how">Come funziona</a>
         <a href="#trasparenza" data-i18n="nav_privacy_tech">Trasparenza</a>
         <a href="privacy.html" data-i18n="nav_policy">Privacy</a>
-        <a href="#contatti" data-i18n="nav_contact">Contatti</a>
+        <a href="#contatti" data-i18n="nav_contact">Supporto</a>
       </nav>
 
       <div class="header-controls">
@@ -681,15 +743,46 @@
     <div class="wrap">
       <div class="support-box">
         <div>
-          <h2 data-i18n="contact_title">Supporto e contatti</h2>
+          <h2 data-i18n="contact_title">Supporto e segnalazioni</h2>
           <p data-i18n="contact_body">
             Acta è sviluppato e mantenuto da <strong>Nicola Inzerillo</strong>.
-            Per segnalazioni tecniche, domande sul funzionamento o richieste sulla privacy puoi scrivere direttamente via email.
+            Per segnalare un bug, proporre un miglioramento o fare domande sulla privacy puoi aprire una segnalazione su GitHub oppure scrivere via email.
           </p>
         </div>
         <div class="support-links">
-          <a class="btn btn-primary" href="mailto:inzerillo.nicola@gmail.com">inzerillo.nicola@gmail.com</a>
+          <a class="btn btn-primary" id="btnIssues" href="https://github.com/nicolainzerillo/acta-site/issues/new/choose" target="_blank" rel="noopener noreferrer" data-i18n="contact_issues">Segnala un problema (GitHub)</a>
+          <a class="btn btn-secondary" id="btnMailto" href="mailto:inzerillo.nicola@gmail.com" data-i18n="contact_email">Scrivi via email</a>
           <a class="btn btn-secondary" href="privacy.html" data-i18n="contact_privacy">Informativa sulla privacy</a>
+        </div>
+      </div>
+
+      <div class="faq-wrap">
+        <h3 class="faq-heading" data-i18n="faq_heading">Domande frequenti e risoluzione rapida</h3>
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary data-i18n="faq1_q">Perché una finestra avviata come Amministratore non viene catturata?</summary>
+            <p data-i18n="faq1_a">
+              Windows protegge le finestre con privilegi elevati tramite UIPI (User Interface Privilege Isolation) per impedire ad altre applicazioni di leggere o interagire con processi di sistema. Acta rispetta integralmente questa barriera di sicurezza.
+            </p>
+          </details>
+          <details class="faq-item">
+            <summary data-i18n="faq2_q">Dove sono salvate le mie registrazioni e i file esportati?</summary>
+            <p data-i18n="faq2_a">
+              Tutto resta esclusivamente sul tuo PC, nella cartella predefinita <code>~/Acta_SOP</code>. Puoi scegliere un'altra cartella in qualsiasi momento dal link <strong>Cambia cartella</strong> in basso su Acta Home.
+            </p>
+          </details>
+          <details class="faq-item">
+            <summary data-i18n="faq3_q">Come posso inviare una segnalazione tecnica utile?</summary>
+            <p data-i18n="faq3_a">
+              Apri <strong>Info</strong> in basso a destra su Acta Home e clicca <strong>Copia info di sistema</strong> (copia solo versione, Windows, monitor e stato OCR - nessun dato personale). Se si è verificato un errore, puoi anche consultare i log locali in <strong>Info -&gt; Diagnostica</strong> (<code>%LOCALAPPDATA%\Acta\logs</code>).
+            </p>
+          </details>
+          <details class="faq-item">
+            <summary data-i18n="faq4_q">Il controllo privacy non ha oscurato un dato (o ha creato un falso positivo): cosa faccio?</summary>
+            <p data-i18n="faq4_a">
+              In Acta Studio puoi sempre aggiungere o rimuovere manualmente qualsiasi riquadro con <strong>Oscura dato</strong> prima di esportare. Per aiutarci a migliorare il rilevamento, segnalaci solo il <em>formato</em> del dato (es. <code>AB-123456</code>), mai dati reali o screenshot riservati.
+            </p>
+          </details>
         </div>
       </div>
     </div>
@@ -701,7 +794,8 @@
     <span>© 2026 Nicola Inzerillo · Acta</span>
     <div class="footer-links">
       <a href="privacy.html" data-i18n="footer_privacy">Informativa sulla privacy (IT / EN)</a>
-      <a href="mailto:inzerillo.nicola@gmail.com" data-i18n="footer_contact">Contatti</a>
+      <a href="https://github.com/nicolainzerillo/acta-site/issues" target="_blank" rel="noopener noreferrer" data-i18n="footer_issues">Segnalazioni (GitHub)</a>
+      <a id="footerMailto" href="mailto:inzerillo.nicola@gmail.com" data-i18n="footer_contact">Email</a>
     </div>
   </div>
 </footer>
@@ -721,7 +815,7 @@
       nav_how: "Come funziona",
       nav_privacy_tech: "Trasparenza",
       nav_policy: "Privacy",
-      nav_contact: "Contatti",
+      nav_contact: "Supporto",
       eyebrow: "Windows 10 e 11 · Gratuito · 100% locale",
       hero_title: "Trasforma le procedure su Windows in guide chiare, senza uscire dal tuo PC.",
       hero_lead: "Acta registra clic e schermate sui programmi che usi ogni giorno, prepara una bozza modificabile dei passaggi, aiuta a oscurare i dati riservati sul dispositivo ed esporta documenti pronti in PDF, Word, HTML e Markdown.",
@@ -752,11 +846,24 @@
       fact3_body: "Funziona sulle normali applicazioni Windows e sui browser. Le finestre avviate come Amministratore restano protette dal sistema operativo (UIPI) e non vengono intercettate. Il controllo privacy automatico è uno strumento di supporto: prima di condividere una guida, verifica sempre che tutti i dati riservati siano oscurati.",
       fact4_title: "Requisiti e lingue",
       fact4_body: 'Richiede Windows 10 (versione 19041 o successiva) o Windows 11 su architettura 64 bit (<code>x64</code>). Interfaccia, bozze automatiche ed esportazioni sono disponibili in italiano e in inglese.',
-      contact_title: "Supporto e contatti",
-      contact_body: "Acta è sviluppato e mantenuto da <strong>Nicola Inzerillo</strong>. Per segnalazioni tecniche, domande sul funzionamento o richieste sulla privacy puoi scrivere direttamente via email.",
+      contact_title: "Supporto e segnalazioni",
+      contact_body: "Acta è sviluppato e mantenuto da <strong>Nicola Inzerillo</strong>. Per segnalare un bug, proporre un miglioramento o fare domande sulla privacy puoi aprire una segnalazione su GitHub oppure scrivere via email.",
+      contact_issues: "Segnala un problema (GitHub)",
+      contact_email: "Scrivi via email",
       contact_privacy: "Informativa sulla privacy",
+      faq_heading: "Domande frequenti e risoluzione rapida",
+      faq1_q: "Perché una finestra avviata come Amministratore non viene catturata?",
+      faq1_a: "Windows protegge le finestre con privilegi elevati tramite UIPI (User Interface Privilege Isolation) per impedire ad altre applicazioni di leggere o interagire con processi di sistema. Acta rispetta integralmente questa barriera di sicurezza.",
+      faq2_q: "Dove sono salvate le mie registrazioni e i file esportati?",
+      faq2_a: 'Tutto resta esclusivamente sul tuo PC, nella cartella predefinita <code>~/Acta_SOP</code>. Puoi scegliere un\'altra cartella in qualsiasi momento dal link <strong>Cambia cartella</strong> in basso su Acta Home.',
+      faq3_q: "Come posso inviare una segnalazione tecnica utile?",
+      faq3_a: 'Apri <strong>Info</strong> in basso a destra su Acta Home e clicca <strong>Copia info di sistema</strong> (copia solo versione, Windows, monitor e stato OCR - nessun dato personale). Se si è verificato un errore, puoi anche consultare i log locali in <strong>Info -&gt; Diagnostica</strong> (<code>%LOCALAPPDATA%\\Acta\\logs</code>).',
+      faq4_q: "Il controllo privacy non ha oscurato un dato (o ha creato un falso positivo): cosa faccio?",
+      faq4_a: 'In Acta Studio puoi sempre aggiungere o rimuovere manualmente qualsiasi riquadro con <strong>Oscura dato</strong> prima di esportare. Per aiutarci a migliorare il rilevamento, segnalaci solo il <em>formato</em> del dato (es. <code>AB-123456</code>), mai dati reali o screenshot riservati.',
       footer_privacy: "Informativa sulla privacy (IT / EN)",
-      footer_contact: "Contatti",
+      footer_issues: "Segnalazioni (GitHub)",
+      footer_contact: "Email",
+      mailto_href: "mailto:inzerillo.nicola@gmail.com?subject=%5BActa%5D%20Segnalazione%20o%20feedback&body=Ciao%20Nicola%2C%0A%0ACosa%20%C3%A8%20successo%20%2F%20suggerimento%3A%0A%0AApp%20o%20software%20usato%3A%0A%0AInfo%20di%20sistema%20(da%20Acta%20-%3E%20Info%20-%3E%20Copia%20info%20di%20sistema)%3A%0A",
       close_btn: "Chiudi (Esc)",
       theme_to_dark: "Passa al tema scuro",
       theme_to_light: "Passa al tema chiaro",
@@ -788,7 +895,7 @@
       nav_how: "How it works",
       nav_privacy_tech: "Transparency",
       nav_policy: "Privacy",
-      nav_contact: "Contact",
+      nav_contact: "Support",
       eyebrow: "Windows 10 & 11 · Free · 100% local",
       hero_title: "Turn Windows workflows into clear guides, without leaving your PC.",
       hero_lead: "Acta captures clicks and screenshots across the Windows programs you use every day, drafts editable step instructions, helps redact sensitive details on your device, and exports ready-to-share PDF, Word, HTML, and Markdown documents.",
@@ -819,11 +926,24 @@
       fact3_body: "Works on standard Windows desktop applications and browsers. Windows running with Administrator privileges remain protected by the OS (UIPI) and are not intercepted. Automated privacy detection is an assistive tool: always review exported screenshots before sharing.",
       fact4_title: "Requirements and languages",
       fact4_body: 'Requires Windows 10 (build 19041 or later) or Windows 11 on 64-bit (<code>x64</code>). The interface, auto-drafted steps, and exports support both English and Italian.',
-      contact_title: "Support and contact",
-      contact_body: "Acta is developed and maintained by <strong>Nicola Inzerillo</strong>. For bug reports, technical questions, or privacy inquiries, write directly by email.",
+      contact_title: "Support and feedback",
+      contact_body: "Acta is developed and maintained by <strong>Nicola Inzerillo</strong>. To report a bug, suggest an improvement, or ask a privacy question, open an issue on GitHub or send an email.",
+      contact_issues: "Report an issue (GitHub)",
+      contact_email: "Email support",
       contact_privacy: "Privacy Policy",
+      faq_heading: "Frequently asked questions and quick help",
+      faq1_q: "Why are Administrator windows not captured?",
+      faq1_a: "Windows protects elevated windows through UIPI (User Interface Privilege Isolation) to prevent standard apps from reading or interacting with elevated processes. Acta fully respects this security boundary.",
+      faq2_q: "Where are my recordings and exported files stored?",
+      faq2_a: 'Everything stays strictly on your PC in the default <code>~/Acta_SOP</code> folder. You can choose a different folder anytime using <strong>Change folder</strong> at the bottom of Acta Home.',
+      faq3_q: "How do I send a helpful bug report?",
+      faq3_a: 'Click <strong>Info</strong> in the bottom-right corner of Acta Home and choose <strong>Copy system info</strong> (copies only app version, Windows build, display layout, and OCR status - no personal data). If an error occurred, local logs are under <strong>Info -&gt; Diagnostics</strong> (<code>%LOCALAPPDATA%\\Acta\\logs</code>).',
+      faq4_q: "Privacy check missed an item (or flagged a false positive) - what should I do?",
+      faq4_a: 'In Acta Studio you can always add or remove redaction boxes manually with <strong>Blur region</strong> before exporting. To help improve detection, report only the data <em>format</em> (e.g. <code>AB-123456</code>), never real personal data or confidential screenshots.',
       footer_privacy: "Privacy Policy (IT / EN)",
-      footer_contact: "Contact",
+      footer_issues: "Issues (GitHub)",
+      footer_contact: "Email",
+      mailto_href: "mailto:inzerillo.nicola@gmail.com?subject=%5BActa%5D%20Bug%20report%20or%20feedback&body=Hi%20Nicola%2C%0A%0AWhat%20happened%20%2F%20suggestion%3A%0A%0AApplication%20being%20recorded%3A%0A%0ASystem%20info%20(from%20Acta%20-%3E%20Info%20-%3E%20Copy%20system%20info)%3A%0A",
       close_btn: "Close (Esc)",
       theme_to_dark: "Switch to dark theme",
       theme_to_light: "Switch to light theme",
@@ -935,6 +1055,12 @@
     document.querySelectorAll('a[href^="privacy.html"]').forEach(a => {
       a.setAttribute("href", privHash);
     });
+    if (t.mailto_href) {
+      ["btnMailto", "footerMailto"].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.setAttribute("href", t.mailto_href);
+      });
+    }
     applyTheme();
   }
 

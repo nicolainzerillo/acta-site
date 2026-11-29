@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: "Supporto privato via email / Private email support"
+    url: "mailto:inzerillo.nicola@gmail.com?subject=%5BActa%5D%20Support%20request"
+    about: "Per segnalazioni private o domande sulla privacy (non pubbliche) / For private inquiries or privacy questions"
+  - name: "Informativa sulla Privacy / Privacy Policy"
+    url: "https://nicolainzerillo.github.io/acta-site/privacy.html"
+    about: "Architettura 100% offline, Zero-Cloud e Zero-Keylogger di Acta"

@@ -1,8 +1,9 @@
-# Acta - Sito pubblico e Informativa sulla Privacy
+# Acta - Sito pubblico, Supporto e Informativa sulla Privacy
 
-Questo repository ospita la pagina pubblica di **Acta** per Windows e l'Informativa sulla Privacy (IT / EN) richieste per la scheda Microsoft Store.
+Questo repository ospita la pagina pubblica di **Acta** per Windows, il canale pubblico di segnalazioni (GitHub Issues) e l'Informativa sulla Privacy (IT / EN) richieste per la scheda Microsoft Store.
 
 - Pagina principale: `https://nicolainzerillo.github.io/acta-site/`
 - Informativa sulla Privacy: `https://nicolainzerillo.github.io/acta-site/privacy.html`
+- Segnalazioni bug e suggerimenti: `https://github.com/nicolainzerillo/acta-site/issues`
 
-Sviluppatore e contatto supporto: Nicola Inzerillo (`inzerillo.nicola@gmail.com`).
+Sviluppatore e supporto privato: Nicola Inzerillo (`inzerillo.nicola@gmail.com`).
