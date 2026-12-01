@@ -1079,11 +1079,20 @@
   };
 
   const SHOT_SRC = {
-    editor: { light: "assets/studio-editor.webp", dark: "assets/studio-dark.webp" },
-    privacy: { light: "assets/studio-privacy.webp", dark: "assets/studio-privacy.webp" },
-    pdf: { light: "assets/export-pdf.webp", dark: "assets/export-pdf.webp" },
-    html: { light: "assets/export-html.webp", dark: "assets/export-html.webp" },
-    home: { light: "assets/home-library.webp", dark: "assets/home-library.webp" }
+    it: {
+      editor: { light: "assets/studio-editor.webp", dark: "assets/studio-dark.webp" },
+      privacy: { light: "assets/studio-privacy.webp", dark: "assets/studio-privacy.webp" },
+      pdf: { light: "assets/export-pdf.webp", dark: "assets/export-pdf.webp" },
+      html: { light: "assets/export-html.webp", dark: "assets/export-html.webp" },
+      home: { light: "assets/home-library.webp", dark: "assets/home-library.webp" }
+    },
+    en: {
+      editor: { light: "assets/studio-editor-en.webp", dark: "assets/studio-dark-en.webp" },
+      privacy: { light: "assets/studio-privacy-en.webp", dark: "assets/studio-privacy-en.webp" },
+      pdf: { light: "assets/export-pdf-en.webp", dark: "assets/export-pdf-en.webp" },
+      html: { light: "assets/export-html-en.webp", dark: "assets/export-html-en.webp" },
+      home: { light: "assets/home-library-en.webp", dark: "assets/home-library-en.webp" }
+    }
   };
 
   const VIDEO_SRC = {
@@ -1161,7 +1170,8 @@
       if (!stageVideo.paused) stageVideo.pause();
       stageVideoWrap.hidden = true;
       stageTrigger.hidden = false;
-      const src = SHOT_SRC[activeShot][theme] || SHOT_SRC[activeShot].light;
+      const langShots = SHOT_SRC[lang] || SHOT_SRC.it;
+      const src = langShots[activeShot][theme] || langShots[activeShot].light;
       stageImg.src = src;
       stageImg.alt = info.alt;
       stageHint.textContent = t.stage_hint;
