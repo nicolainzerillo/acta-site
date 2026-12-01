@@ -732,9 +732,7 @@
 
       <div class="stage-frame">
         <div class="stage-video-wrap" id="stageVideoWrap">
-          <video id="stageVideo" playsinline preload="metadata" poster="assets/demo-poster-it.webp" width="1600" height="900">
-            <source id="stageVideoSrc" src="assets/acta-demo-it.mp4" type="video/mp4">
-          </video>
+          <video id="stageVideo" playsinline preload="metadata" poster="assets/demo-poster-it.webp" src="assets/acta-demo-it.mp4" width="1600" height="900"></video>
           <button type="button" class="video-play-overlay" id="videoPlayOverlay" aria-label="Riproduci video demo">
             <span class="video-play-btn" aria-hidden="true">
               <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><polygon points="6,4 20,12 6,20"/></svg>
@@ -1102,7 +1100,6 @@
   const tabs = Array.from(document.querySelectorAll(".tab-btn"));
   const stageVideoWrap = document.getElementById("stageVideoWrap");
   const stageVideo = document.getElementById("stageVideo");
-  const stageVideoSrc = document.getElementById("stageVideoSrc");
   const videoPlayOverlay = document.getElementById("videoPlayOverlay");
   const stageImg = document.getElementById("stageImg");
   const stageCaption = document.getElementById("stageCaption");
@@ -1113,7 +1110,7 @@
   const lightboxClose = document.getElementById("lightboxClose");
 
   let activeShot = "demo";
-  let loadedVideoLang = "it";
+  let loadedVideoLang = null;
   let lang = detectInitialLang();
   let theme = detectInitialTheme();
 
@@ -1144,7 +1141,7 @@
       if (!stageVideo.paused) stageVideo.pause();
       stageVideo.controls = false;
       stageVideo.poster = v.poster;
-      stageVideoSrc.src = v.src;
+      stageVideo.src = v.src;
       stageVideo.load();
       stageVideoWrap.classList.remove("is-playing");
       loadedVideoLang = lang;
@@ -1176,6 +1173,7 @@
   }
 
   videoPlayOverlay.addEventListener("click", () => {
+    syncVideoAsset();
     stageVideo.controls = true;
     stageVideoWrap.classList.add("is-playing");
     const p = stageVideo.play();
@@ -1233,6 +1231,7 @@
         if (el) el.setAttribute("href", t.mailto_href);
       });
     }
+    syncVideoAsset();
     applyTheme();
   }
 
