@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://nicolainzerillo.github.io/acta-site/sitemap.xml

@@ -1,0 +1,1115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light dark">
+<title>Acta - Free Offline Alternative to Windows Steps Recorder (psr.exe)</title>
+<meta name="description" content="Free, 100% offline replacement for Windows Steps Recorder (psr.exe) and cloud SOP tools on Windows 10 & 11. Zero-keylogger capture, on-device GDPR black-box redaction, and native PDF, Word (.docx), HTML & Markdown export.">
+<link rel="canonical" href="https://nicolainzerillo.github.io/acta-site/en/">
+<link rel="alternate" hreflang="it" href="https://nicolainzerillo.github.io/acta-site/">
+<link rel="alternate" hreflang="en" href="https://nicolainzerillo.github.io/acta-site/en/">
+<link rel="alternate" hreflang="x-default" href="https://nicolainzerillo.github.io/acta-site/en/">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="it_IT">
+<meta property="og:title" content="Acta - Free Offline Alternative to Windows Steps Recorder (psr.exe)">
+<meta property="og:description" content="Record Windows workflows locally with zero-keylogger capture, on-device GDPR black-box redaction, numbered callouts, and native PDF, Word (.docx), HTML & Markdown export. No account, no cloud.">
+<meta property="og:url" content="https://nicolainzerillo.github.io/acta-site/en/">
+<meta property="og:image" content="https://nicolainzerillo.github.io/acta-site/assets/og-acta.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Acta - Offline Step Recorder",
+  "operatingSystem": "Windows 10, Windows 11",
+  "applicationCategory": "BusinessApplication",
+  "softwareVersion": "2.4.0",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "author": {
+    "@type": "Person",
+    "name": "Nicola Inzerillo"
+  },
+  "url": "https://nicolainzerillo.github.io/acta-site/en/",
+  "downloadUrl": "https://apps.microsoft.com/detail/9P443JRN4420",
+  "screenshot": "https://nicolainzerillo.github.io/acta-site/assets/og-acta.png",
+  "description": "Free, 100% offline replacement for Windows Steps Recorder (psr.exe) and cloud SOP tools on Windows 10 & 11. Zero-keylogger capture, on-device GDPR black-box redaction, and native PDF, Word (.docx), HTML & Markdown export."
+}
+</script>
+<style>
+  :root {
+    --bg: #F8FAFC;
+    --surface: #FFFFFF;
+    --surface-soft: #F1F5F9;
+    --border: #E2E8F0;
+    --border-strong: #CBD5E1;
+    --text: #334155;
+    --text-strong: #0F172A;
+    --muted: #64748B;
+    --accent: #2563EB;
+    --accent-hover: #1D4ED8;
+    --accent-soft: #EFF6FF;
+    --accent-border: #BFDBFE;
+    --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
+    --shadow-md: 0 14px 36px rgba(15, 23, 42, 0.08);
+    --header-bg: rgba(248, 250, 252, 0.88);
+  }
+  :root[data-theme="dark"] {
+    --bg: #0B1120;
+    --surface: #111827;
+    --surface-soft: #172033;
+    --border: #1F2937;
+    --border-strong: #334155;
+    --text: #CBD5E1;
+    --text-strong: #F8FAFC;
+    --muted: #94A3B8;
+    --accent: #3B82F6;
+    --accent-hover: #60A5FA;
+    --accent-soft: rgba(59, 130, 246, 0.14);
+    --accent-border: rgba(96, 165, 250, 0.34);
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.28);
+    --shadow-md: 0 18px 44px rgba(0, 0, 0, 0.45);
+    --header-bg: rgba(11, 17, 32, 0.88);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0B1120;
+      --surface: #111827;
+      --surface-soft: #172033;
+      --border: #1F2937;
+      --border-strong: #334155;
+      --text: #CBD5E1;
+      --text-strong: #F8FAFC;
+      --muted: #94A3B8;
+      --accent: #3B82F6;
+      --accent-hover: #60A5FA;
+      --accent-soft: rgba(59, 130, 246, 0.14);
+      --accent-border: rgba(96, 165, 250, 0.34);
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.28);
+      --shadow-md: 0 18px 44px rgba(0, 0, 0, 0.45);
+      --header-bg: rgba(11, 17, 32, 0.88);
+    }
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; overflow-x: clip; }
+  body {
+    margin: 0;
+    overflow-x: clip;
+    font-family: 'Segoe UI Variable Text', 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  img { max-width: 100%; }
+
+  .wrap {
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  /* Header */
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: var(--header-bg);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+  }
+  .header-inner {
+    height: 62px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: var(--text-strong);
+    font-weight: 700;
+    font-size: 17px;
+    letter-spacing: -0.015em;
+  }
+  .brand-mark {
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    background: linear-gradient(135deg, #3884FF 0%, #2563EB 52%, #172554 100%);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    box-shadow: 0 2px 8px rgba(37, 99, 235, 0.25);
+  }
+  .nav-group {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+  .nav-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    transition: color 0.15s ease;
+  }
+  .nav-links a:hover,
+  .nav-links a:focus-visible {
+    color: var(--text-strong);
+  }
+  .header-controls {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .ctrl-btn {
+    height: 32px;
+    min-width: 32px;
+    padding: 0 9px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    text-decoration: none;
+    font: inherit;
+    font-size: 12.5px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
+  }
+  .ctrl-btn:hover {
+    border-color: var(--border-strong);
+    color: var(--text-strong);
+  }
+  .ctrl-btn:focus-visible,
+  .btn:focus-visible,
+  .tab-btn:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+  .icon-btn {
+    padding: 0;
+    width: 32px;
+  }
+
+  /* Hero */
+  .hero {
+    padding: 64px 0 40px;
+  }
+  .eyebrow {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--muted);
+    margin: 0 0 14px;
+    letter-spacing: 0.01em;
+  }
+  h1 {
+    margin: 0 0 18px;
+    max-width: 820px;
+    font-size: clamp(30px, 4.4vw, 44px);
+    line-height: 1.14;
+    letter-spacing: -0.025em;
+    color: var(--text-strong);
+    font-weight: 700;
+  }
+  .lead {
+    margin: 0 0 28px;
+    max-width: 700px;
+    font-size: 17px;
+    line-height: 1.62;
+    color: var(--text);
+  }
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 11px 20px;
+    border-radius: 10px;
+    font-size: 14.5px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  }
+  .btn-primary {
+    background: var(--accent);
+    color: #FFFFFF;
+    border: 1px solid transparent;
+  }
+  .btn-primary:hover {
+    background: var(--accent-hover);
+  }
+  .btn-secondary {
+    background: var(--surface);
+    color: var(--text-strong);
+    border: 1px solid var(--border);
+  }
+  .btn-secondary:hover {
+    border-color: var(--border-strong);
+    background: var(--surface-soft);
+  }
+  .release-note {
+    margin: 18px 0 0;
+    font-size: 13.5px;
+    color: var(--muted);
+  }
+
+  /* Showcase */
+  .showcase {
+    padding: 8px 0 56px;
+  }
+  .tab-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 14px;
+  }
+  .tab-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 14px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--muted);
+    font: inherit;
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+  }
+  .tab-btn:hover {
+    color: var(--text-strong);
+    border-color: var(--border-strong);
+  }
+  .tab-btn[aria-selected="true"] {
+    background: var(--accent-soft);
+    border-color: var(--accent-border);
+    color: var(--accent);
+  }
+  .stage-frame {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: var(--shadow-md);
+  }
+  .stage-trigger {
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    background: var(--surface-soft);
+    cursor: zoom-in;
+  }
+  .stage-trigger[hidden],
+  .stage-video-wrap[hidden] {
+    display: none;
+  }
+  .stage-trigger img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+  }
+  .stage-video-wrap {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: #0A0F1C;
+    overflow: hidden;
+  }
+  .stage-video-wrap video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    background: #0A0F1C;
+  }
+  .video-play-overlay {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    padding: 0;
+    background: radial-gradient(circle at center, rgba(10, 15, 28, 0.14) 0%, rgba(10, 15, 28, 0.32) 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: opacity 0.2s ease, background 0.2s ease;
+  }
+  .video-play-overlay:hover {
+    background: radial-gradient(circle at center, rgba(10, 15, 28, 0.06) 0%, rgba(10, 15, 28, 0.24) 100%);
+  }
+  .video-play-overlay:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: -3px;
+  }
+  .video-play-btn {
+    width: 78px;
+    height: 78px;
+    border-radius: 999px;
+    background: rgba(37, 99, 235, 0.94);
+    border: 2px solid rgba(191, 219, 254, 0.65);
+    color: #FFFFFF;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 14px 36px rgba(2, 6, 23, 0.55), 0 0 0 8px rgba(37, 99, 235, 0.22);
+    transition: transform 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
+  }
+  .video-play-overlay:hover .video-play-btn {
+    transform: scale(1.07);
+    background: #1D4ED8;
+    box-shadow: 0 18px 42px rgba(2, 6, 23, 0.62), 0 0 0 11px rgba(59, 130, 246, 0.28);
+  }
+  .video-play-btn svg {
+    margin-left: 4px;
+  }
+  .stage-video-wrap.is-playing .video-play-overlay {
+    opacity: 0;
+    pointer-events: none;
+  }
+  @media (max-width: 620px) {
+    .video-play-btn {
+      width: 60px;
+      height: 60px;
+    }
+    .video-play-btn svg {
+      width: 22px;
+      height: 22px;
+    }
+  }
+  .stage-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 13px 18px;
+    border-top: 1px solid var(--border);
+    background: var(--surface);
+  }
+  .stage-caption {
+    margin: 0;
+    font-size: 13.5px;
+    color: var(--text);
+  }
+  .stage-hint {
+    flex-shrink: 0;
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+
+  /* Sections */
+  section.block {
+    padding: 52px 0;
+    border-top: 1px solid var(--border);
+  }
+  .section-head {
+    max-width: 680px;
+    margin-bottom: 28px;
+  }
+  h2 {
+    margin: 0 0 8px;
+    font-size: 24px;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+    color: var(--text-strong);
+  }
+  .section-sub {
+    margin: 0;
+    font-size: 15.5px;
+    color: var(--muted);
+  }
+
+  /* Steps */
+  .steps-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+  }
+  .step-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: var(--shadow-sm);
+  }
+  .step-num {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: var(--accent);
+    margin-bottom: 10px;
+  }
+  .step-card h3,
+  .fact-card h3 {
+    margin: 0 0 8px;
+    font-size: 16.5px;
+    line-height: 1.35;
+    color: var(--text-strong);
+  }
+  .step-card p,
+  .fact-card p {
+    margin: 0;
+    font-size: 14.5px;
+    line-height: 1.62;
+    color: var(--text);
+  }
+
+  /* Transparency 2x2 */
+  .facts-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+  .fact-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: var(--shadow-sm);
+  }
+  kbd, code {
+    font-family: Consolas, ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 12.5px;
+    background: var(--surface-soft);
+    border: 1px solid var(--border);
+    color: var(--text-strong);
+    padding: 1px 5px;
+    border-radius: 5px;
+  }
+
+  /* Support & FAQ */
+  .support-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 26px 28px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    box-shadow: var(--shadow-sm);
+  }
+  .support-box h2 {
+    font-size: 20px;
+    margin-bottom: 6px;
+  }
+  .support-box p {
+    margin: 0;
+    font-size: 14.5px;
+    color: var(--text);
+    max-width: 560px;
+  }
+  .support-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .faq-wrap {
+    margin-top: 28px;
+  }
+  .faq-heading {
+    margin: 0 0 14px;
+    font-size: 16.5px;
+    font-weight: 650;
+    color: var(--text-strong);
+  }
+  .faq-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    align-items: start;
+  }
+  .faq-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px 20px;
+    box-shadow: var(--shadow-sm);
+  }
+  .faq-item summary {
+    list-style: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    min-height: 24px;
+    font-size: 14.5px;
+    font-weight: 600;
+    line-height: 1.35;
+    color: var(--text-strong);
+  }
+  .faq-item summary::-webkit-details-marker {
+    display: none;
+  }
+  .faq-item summary::after {
+    content: "+";
+    flex: none;
+    font-size: 17px;
+    font-weight: 500;
+    line-height: 1.15;
+    color: var(--muted);
+  }
+  .faq-item[open] summary::after {
+    content: "-";
+    color: var(--accent);
+  }
+  .faq-item p {
+    margin: 10px 0 0;
+    padding-top: 10px;
+    border-top: 1px solid var(--border);
+    font-size: 13.8px;
+    line-height: 1.6;
+    color: var(--text);
+  }
+  @media (max-width: 760px) {
+    .faq-list {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  /* Footer */
+  .site-footer {
+    border-top: 1px solid var(--border);
+    padding: 26px 0 38px;
+    font-size: 13.5px;
+    color: var(--muted);
+  }
+  .footer-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .footer-links {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 18px;
+  }
+  .site-footer a {
+    color: var(--muted);
+    text-decoration: none;
+  }
+  .site-footer a:hover {
+    color: var(--text-strong);
+    text-decoration: underline;
+  }
+
+  /* Lightbox */
+  .lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    background: rgba(15, 23, 42, 0.86);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+  }
+  .lightbox.open {
+    display: flex;
+  }
+  .lightbox-inner {
+    position: relative;
+    max-width: 1280px;
+    width: 100%;
+  }
+  .lightbox img {
+    display: block;
+    width: 100%;
+    max-height: 84vh;
+    object-fit: contain;
+    border-radius: 10px;
+    background: var(--surface);
+  }
+  .lightbox-close {
+    position: absolute;
+    top: -42px;
+    right: 0;
+    padding: 6px 12px;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    background: rgba(15, 23, 42, 0.72);
+    color: #F8FAFC;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .lightbox-close:hover {
+    background: rgba(30, 41, 59, 0.95);
+  }
+
+  @media (max-width: 860px) {
+    .steps-grid { grid-template-columns: 1fr; }
+    .facts-grid { grid-template-columns: 1fr; }
+    .hero { padding: 44px 0 32px; }
+    .stage-hint { display: none; }
+  }
+  @media (max-width: 620px) {
+    .wrap { padding: 0 18px; }
+    .nav-links { display: none; }
+    h1 { font-size: 28px; }
+    .lead { font-size: 15.5px; }
+    .btn { padding: 10px 16px; font-size: 14px; }
+    .stage-bar { padding: 12px 14px; }
+    .support-box { padding: 20px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="./" aria-label="Acta">
+      <span class="brand-mark" aria-hidden="true">
+        <svg width="18" height="18" viewBox="0 0 32 32" fill="none">
+          <polygon points="14.4,6.4 17.6,6.4 25.5,24.8 21.2,24.8 16,12 10.8,24.8 6.5,24.8" fill="#FFFFFF"/>
+          <circle cx="16" cy="21.4" r="3.2" fill="#F43F5E"/>
+        </svg>
+      </span>
+      <span>Acta</span>
+    </a>
+
+    <div class="nav-group">
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#how-it-works">How it works</a>
+        <a href="#transparency">Transparency</a>
+        <a href="../privacy.html#en">Privacy</a>
+        <a href="#support">Support</a>
+      </nav>
+
+      <div class="header-controls">
+        <a class="ctrl-btn" id="langLink" href="../?lang=it" aria-label="Passa all'italiano">IT</a>
+        <button type="button" class="ctrl-btn icon-btn" id="themeToggle" aria-label="Switch theme" title="Switch theme"></button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <p class="eyebrow">Windows 10 &amp; 11 · Free · 100% Offline · Zero-Keylogger</p>
+      <h1>Free offline alternative to Windows Steps Recorder (psr.exe) and cloud SOP tools.</h1>
+      <p class="lead">
+        Acta captures clicks and screenshots across the Windows apps you use every day, drafts editable step-by-step guides,
+        permanently redacts sensitive data on your device, and exports ready-to-share PDF, Word (.docx), HTML, and Markdown documents — with no account and no cloud uploads.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" id="btnStore" href="https://apps.microsoft.com/detail/9P443JRN4420" target="_blank" rel="noopener noreferrer">
+          <svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><rect x="1" y="1" width="6.3" height="6.3" rx="0.8"/><rect x="8.7" y="1" width="6.3" height="6.3" rx="0.8"/><rect x="1" y="8.7" width="6.3" height="6.3" rx="0.8"/><rect x="8.7" y="8.7" width="6.3" height="6.3" rx="0.8"/></svg>
+          <span>Get it from Microsoft Store</span>
+        </a>
+        <a class="btn btn-secondary" href="#how-it-works">How it works</a>
+      </div>
+      <p class="release-note">
+        Version 2.4 for Windows 10 &amp; 11 (64-bit) · Free on Microsoft Store or via <code>winget install 9P443JRN4420</code>.
+      </p>
+    </div>
+  </section>
+
+  <section class="showcase" id="preview" aria-label="Application preview">
+    <div class="wrap">
+      <div class="tab-bar" role="tablist" aria-label="Acta screenshots">
+        <button type="button" class="tab-btn" role="tab" aria-selected="true" data-shot="demo">
+          <svg width="13" height="13" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><polygon points="4,2.5 13.5,8 4,13.5"/></svg>
+          <span>Demo video (44s)</span>
+        </button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-shot="editor">Editor</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-shot="privacy">Redaction</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-shot="pdf">A4 PDF export</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-shot="html">HTML guide</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-shot="home">Local library</button>
+      </div>
+
+      <div class="stage-frame">
+        <div class="stage-video-wrap" id="stageVideoWrap">
+          <video id="stageVideo" playsinline preload="metadata" poster="../assets/demo-poster-en.webp" src="../assets/acta-demo-en.mp4" width="1600" height="900"></video>
+          <button type="button" class="video-play-overlay" id="videoPlayOverlay" aria-label="Play Acta demo video">
+            <span class="video-play-btn" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><polygon points="6,4 20,12 6,20"/></svg>
+            </span>
+          </button>
+        </div>
+        <button type="button" class="stage-trigger" id="stageTrigger" aria-label="Open full-size image" hidden>
+          <img id="stageImg" src="../assets/studio-editor-en.webp" alt="Acta Studio local editor showing outline sidebar, numbered steps, and inline notes" width="1600" height="900">
+        </button>
+        <div class="stage-bar">
+          <p class="stage-caption" id="stageCaption">Watch Acta in action (44s): automatic click capture &amp; clean snapshots, Smart Zoom, on-device Privacy OCR, and 4-format export.</p>
+          <span class="stage-hint" id="stageHint">Full HD 1080p · 44s</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="how-it-works">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>How it works</h2>
+        <p class="section-sub">A straightforward three-step workflow built for IT teams, consultants, QA engineers, and trainers documenting ERP systems, office software, and internal procedures.</p>
+      </div>
+
+      <div class="steps-grid">
+        <article class="step-card">
+          <span class="step-num">01</span>
+          <h3>Record on your desktop</h3>
+          <p>
+            Start a session from Acta Home and carry out the task across desktop apps, ERP tools, Office, browsers, or Windows utilities.
+            The unobtrusive floating bar collapses to a compact pill and lets you capture a clean manual screenshot anytime with <kbd>Alt+Shift+C</kbd>, even while paused.
+          </p>
+        </article>
+
+        <article class="step-card">
+          <span class="step-num">02</span>
+          <h3>Refine and redact sensitive data</h3>
+          <p>
+            Edit step wording, add notes or numbered highlights with inline text callouts, and run a local privacy check in Acta Studio.
+            Built-in Windows OCR proposes reviewable redaction boxes for emails, IBANs, tax IDs, card numbers, and secrets — permanently redacted with an irreversible solid black bar (or switchable to blur in one click).
+          </p>
+        </article>
+
+        <article class="step-card">
+          <span class="step-num">03</span>
+          <h3>Export in the format you need</h3>
+          <p>
+            Save a paginated A4 PDF, an editable Word document (<code>.docx</code>), a self-contained single-file HTML guide with sticky outline and execution checklist, or a Markdown + images archive (<code>.zip</code>).
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="transparency">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Transparency and clear boundaries</h2>
+        <p class="section-sub">What Acta does on your PC, what it never records, and the security boundaries enforced by Windows.</p>
+      </div>
+
+      <div class="facts-grid">
+        <article class="fact-card">
+          <h3>No account, no external uploads</h3>
+          <p>
+            Acta runs without an internet connection, sign-in, ads, or telemetry.
+            Screenshots, drafts, and exported files stay strictly in the local folder you choose (default: <code>~/Acta_SOP</code>).
+          </p>
+        </article>
+
+        <article class="fact-card">
+          <h3>Zero-Keylogger by design</h3>
+          <p>
+            Acta never records typed free-text characters or passwords.
+            It captures only mouse interactions, command shortcuts (such as <code>Ctrl+C</code> or <code>Enter</code>), and the accessible label of clicked controls via Windows UI Automation (plus on-device Windows OCR fallback when available).
+          </p>
+        </article>
+
+        <article class="fact-card">
+          <h3>OS limits and final review</h3>
+          <p>
+            Works on standard Windows desktop applications and browsers. Windows running with Administrator privileges remain protected by the OS (UIPI) and are not intercepted.
+            Automated privacy detection is an assistive tool: always review exported screenshots before sharing.
+          </p>
+        </article>
+
+        <article class="fact-card">
+          <h3>Requirements and languages</h3>
+          <p>
+            Requires Windows 10 (build 19041 or later) or Windows 11 on 64-bit (<code>x64</code>).
+            The interface, auto-drafted steps, and exports support both English and Italian.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="support">
+    <div class="wrap">
+      <div class="support-box">
+        <div>
+          <h2>Support and feedback</h2>
+          <p>
+            Acta is built and maintained by <strong>Nicola Inzerillo</strong>.
+            To report a bug, suggest an improvement, or ask a privacy question, open an issue on GitHub or send an email.
+          </p>
+        </div>
+        <div class="support-links">
+          <a class="btn btn-primary" href="https://github.com/nicolainzerillo/acta-site/issues/new/choose" target="_blank" rel="noopener noreferrer">Report an issue (GitHub)</a>
+          <a class="btn btn-secondary" href="mailto:inzerillo.nicola@gmail.com?subject=%5BActa%5D%20Bug%20report%20or%20feedback&body=Hi%20Nicola%2C%0A%0AWhat%20happened%20%2F%20suggestion%3A%0A%0AApplication%20being%20recorded%3A%0A%0ASystem%20info%20(from%20Acta%20-%3E%20Info%20-%3E%20Copy%20system%20info)%3A%0A">Email support</a>
+          <a class="btn btn-secondary" href="../privacy.html#en">Privacy Policy</a>
+        </div>
+      </div>
+
+      <div class="faq-wrap">
+        <h3 class="faq-heading">Frequently asked questions</h3>
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary>How does Acta compare to Windows Steps Recorder (psr.exe) and cloud tools like Scribe?</summary>
+            <p>
+              Unlike the deprecated Windows Steps Recorder (<code>psr.exe</code>), which only produces raw MHTML dumps, Acta generates clean, editable step-by-step guides with Smart Zoom, numbered callouts, on-device GDPR redaction, and native PDF/Word/HTML/Markdown export. Unlike cloud SaaS tools such as Scribe or Tango, Acta is completely free, requires no account, and never uploads screenshots or text outside your PC.
+            </p>
+          </details>
+          <details class="faq-item">
+            <summary>Can I install Acta via WinGet?</summary>
+            <p>
+              Yes. You can install the Microsoft Store-signed package directly from Windows Terminal or PowerShell using <code>winget install 9P443JRN4420</code>, or download it directly from the Microsoft Store.
+            </p>
+          </details>
+          <details class="faq-item">
+            <summary>Why are Administrator windows not captured?</summary>
+            <p>
+              Windows protects elevated windows through UIPI (User Interface Privilege Isolation) to prevent standard apps from reading or interacting with elevated processes. Acta runs as a standard user (<code>asInvoker</code>) and fully respects this security boundary.
+            </p>
+          </details>
+          <details class="faq-item">
+            <summary>Where are my recordings and exports stored?</summary>
+            <p>
+              Everything stays strictly on your PC in the default <code>~/Acta_SOP</code> folder. You can choose a different folder anytime using <strong>Change folder</strong> at the bottom of Acta Home.
+            </p>
+          </details>
+          <details class="faq-item">
+            <summary>How do I send a helpful bug report?</summary>
+            <p>
+              Click <strong>Info</strong> in the bottom-right corner of Acta Home and choose <strong>Copy system info</strong> (copies only app version, Windows build, display layout, and OCR status — no personal data). Local technical logs are under <strong>Info -&gt; Diagnostics</strong> (<code>%LOCALAPPDATA%\Acta\logs</code>).
+            </p>
+          </details>
+          <details class="faq-item">
+            <summary>What if Privacy check misses or flags a field?</summary>
+            <p>
+              In Acta Studio you can always add or remove redaction boxes manually with <strong>Redact data</strong> and click any box to switch between an irreversible <strong>Solid bar</strong> and <strong>Blur</strong>. To help improve detection, report only the data <em>format</em> (e.g. <code>AB-123456</code>), never real personal data or confidential screenshots.
+            </p>
+          </details>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <span>© 2026 Nicola Inzerillo · Acta</span>
+    <div class="footer-links">
+      <a href="../?lang=it">Italiano</a>
+      <a href="../privacy.html#en">Privacy Policy (IT / EN)</a>
+      <a href="https://github.com/nicolainzerillo/acta-site/issues" target="_blank" rel="noopener noreferrer">Issues (GitHub)</a>
+      <a href="mailto:inzerillo.nicola@gmail.com?subject=%5BActa%5D%20Bug%20report%20or%20feedback">Email</a>
+    </div>
+  </div>
+</footer>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Enlarged image">
+  <div class="lightbox-inner">
+    <button type="button" class="lightbox-close" id="lightboxClose">Close (Esc)</button>
+    <img id="lightboxImg" src="" alt="">
+  </div>
+</div>
+
+<script>
+(function () {
+  const SHOTS = {
+    demo: {
+      caption: "Watch Acta in action (44s): automatic click capture & clean snapshots, Smart Zoom, on-device Privacy OCR, and 4-format export.",
+      alt: "Acta demo video on Windows"
+    },
+    editor: {
+      light: "../assets/studio-editor-en.webp",
+      dark: "../assets/studio-dark-en.webp",
+      caption: "Acta Studio: edit step text, add notes or section headings, and adjust framing locally.",
+      alt: "Acta Studio local editor showing outline sidebar, numbered steps, and inline notes"
+    },
+    privacy: {
+      light: "../assets/studio-privacy-en.webp",
+      dark: "../assets/studio-privacy-en.webp",
+      caption: "On-device privacy check: detects emails, IBANs, tax IDs, and phone numbers with reviewable redaction boxes.",
+      alt: "Acta Studio privacy check showing synthetic sensitive fields detected and redacted locally"
+    },
+    pdf: {
+      light: "../assets/export-pdf-en.webp",
+      dark: "../assets/export-pdf-en.webp",
+      caption: "Multi-page A4 PDF generated natively offline with numbered steps, callouts, and permanent redaction.",
+      alt: "Two-page preview of an A4 PDF guide exported by Acta"
+    },
+    html: {
+      light: "../assets/export-html-en.webp",
+      dark: "../assets/export-html-en.webp",
+      caption: "Single-file HTML guide with sticky outline, expandable screenshots, and execution checklist.",
+      alt: "Standalone HTML guide exported by Acta with sticky sidebar outline and step progress"
+    },
+    home: {
+      light: "../assets/home-library-en.webp",
+      dark: "../assets/home-library-en.webp",
+      caption: "Acta Home: searchable local archive of your recordings with full keyboard navigation.",
+      alt: "Acta Home window on Windows 11 showing local recordings list and search bar"
+    }
+  };
+
+  const MOON_SVG = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+  const SUN_SVG = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><line x1="12" y1="2" x2="12" y2="5"/><line x1="12" y1="19" x2="12" y2="22"/><line x1="4.22" y1="4.22" x2="6.34" y2="6.34"/><line x1="17.66" y1="17.66" x2="19.78" y2="19.78"/><line x1="2" y1="12" x2="5" y2="12"/><line x1="19" y1="12" x2="22" y2="12"/><line x1="4.22" y1="19.78" x2="6.34" y2="17.66"/><line x1="17.66" y1="6.34" x2="19.78" y2="4.22"/></svg>';
+
+  const root = document.documentElement;
+  const themeBtn = document.getElementById("themeToggle");
+  const langLink = document.getElementById("langLink");
+  const tabs = Array.from(document.querySelectorAll(".tab-btn"));
+  const stageVideoWrap = document.getElementById("stageVideoWrap");
+  const stageVideo = document.getElementById("stageVideo");
+  const videoPlayOverlay = document.getElementById("videoPlayOverlay");
+  const stageImg = document.getElementById("stageImg");
+  const stageCaption = document.getElementById("stageCaption");
+  const stageHint = document.getElementById("stageHint");
+  const stageTrigger = document.getElementById("stageTrigger");
+  const lightbox = document.getElementById("lightbox");
+  const lightboxImg = document.getElementById("lightboxImg");
+  const lightboxClose = document.getElementById("lightboxClose");
+
+  let activeShot = "demo";
+  let theme = detectInitialTheme();
+
+  function detectInitialTheme() {
+    try {
+      const saved = localStorage.getItem("acta_site_theme");
+      if (saved === "light" || saved === "dark") return saved;
+    } catch (_) {}
+    return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  }
+
+  function renderShot() {
+    const info = SHOTS[activeShot] || SHOTS.demo;
+    const isDemo = activeShot === "demo";
+    if (isDemo) {
+      stageVideoWrap.hidden = false;
+      stageTrigger.hidden = true;
+      stageHint.textContent = "Full HD 1080p · 44s";
+    } else {
+      if (!stageVideo.paused) stageVideo.pause();
+      stageVideoWrap.hidden = true;
+      stageTrigger.hidden = false;
+      stageImg.src = info[theme] || info.light;
+      stageImg.alt = info.alt;
+      stageHint.textContent = "Click to enlarge";
+    }
+    stageCaption.textContent = info.caption;
+    tabs.forEach(btn => {
+      btn.setAttribute("aria-selected", btn.dataset.shot === activeShot ? "true" : "false");
+    });
+  }
+
+  videoPlayOverlay.addEventListener("click", () => {
+    stageVideo.controls = true;
+    stageVideoWrap.classList.add("is-playing");
+    const p = stageVideo.play();
+    if (p && typeof p.catch === "function") {
+      p.catch(() => {
+        stageVideo.controls = false;
+        stageVideoWrap.classList.remove("is-playing");
+      });
+    }
+  });
+  stageVideo.addEventListener("play", () => {
+    stageVideo.controls = true;
+    stageVideoWrap.classList.add("is-playing");
+  });
+  stageVideo.addEventListener("ended", () => {
+    stageVideo.controls = false;
+    stageVideoWrap.classList.remove("is-playing");
+  });
+  stageVideo.addEventListener("pause", () => {
+    if (stageVideo.currentTime === 0 || stageVideo.ended) {
+      stageVideo.controls = false;
+      stageVideoWrap.classList.remove("is-playing");
+    }
+  });
+
+  function applyTheme() {
+    root.setAttribute("data-theme", theme);
+    themeBtn.innerHTML = theme === "dark" ? SUN_SVG : MOON_SVG;
+    const label = theme === "dark" ? "Switch to light theme" : "Switch to dark theme";
+    themeBtn.setAttribute("aria-label", label);
+    themeBtn.title = label;
+    renderShot();
+  }
+
+  tabs.forEach(btn => {
+    btn.addEventListener("click", () => {
+      activeShot = btn.dataset.shot;
+      renderShot();
+    });
+  });
+
+  themeBtn.addEventListener("click", () => {
+    theme = theme === "dark" ? "light" : "dark";
+    try { localStorage.setItem("acta_site_theme", theme); } catch (_) {}
+    applyTheme();
+  });
+
+  if (langLink) {
+    langLink.addEventListener("click", () => {
+      try { localStorage.setItem("acta_site_lang", "it"); } catch (_) {}
+    });
+  }
+
+  function openLightbox() {
+    lightboxImg.src = stageImg.src;
+    lightboxImg.alt = stageImg.alt;
+    lightbox.classList.add("open");
+    lightboxClose.focus();
+  }
+
+  function closeLightbox() {
+    lightbox.classList.remove("open");
+    stageTrigger.focus();
+  }
+
+  stageTrigger.addEventListener("click", openLightbox);
+  lightboxClose.addEventListener("click", closeLightbox);
+  lightbox.addEventListener("click", e => {
+    if (e.target === lightbox) closeLightbox();
+  });
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape" && lightbox.classList.contains("open")) {
+      closeLightbox();
+    }
+  });
+
+  applyTheme();
+})();
+</script>
+</body>
+</html>
