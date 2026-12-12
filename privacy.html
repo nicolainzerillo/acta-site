@@ -265,7 +265,7 @@
   <section class="card" id="it" lang="it">
     <span class="eyebrow">Applicazione locale · Nessuna raccolta dati</span>
     <h1>Informativa sulla Privacy - Acta</h1>
-    <p class="meta"><strong>Ultimo aggiornamento:</strong> 7 dicembre 2026 &nbsp;·&nbsp; <strong>Sviluppatore:</strong> Nicola Inzerillo &nbsp;·&nbsp; <strong>Applicazione:</strong> Acta (Windows Desktop / Microsoft Store)</p>
+    <p class="meta"><strong>Ultimo aggiornamento:</strong> 12 dicembre 2026 &nbsp;·&nbsp; <strong>Sviluppatore:</strong> Nicola Inzerillo &nbsp;·&nbsp; <strong>Applicazione:</strong> Acta (Windows Desktop / Microsoft Store)</p>
 
     <div class="summary-grid">
       <div class="summary-item">
@@ -306,7 +306,7 @@
     <ul>
       <li><strong>Acquisizione schermo e Accessibilità (UI Automation):</strong> solo durante una sessione di registrazione avviata esplicitamente dall'utente (segnalata dalla barra flottante), Acta acquisisce gli screenshot dello schermo attivo sui clic oppure su comando manuale dell'utente (pulsante fotocamera o <code>Alt+Shift+C</code>) e interroga in locale Windows UI Automation per leggere, quando disponibile, l'etichetta del controllo cliccato e preparare la bozza del passo.</li>
       <li><strong>Nessuna registrazione del testo digitato:</strong> Acta non registra mai i caratteri alfanumerici digitati sulla tastiera né le password; rileva soltanto le interazioni del mouse e le scorciatoie comando (come <code>Ctrl+C</code> o <code>Invio</code>).</li>
-      <li><strong>OCR locale su dispositivo (Windows OCR):</strong> il motore integrato di Windows (<code>Windows.Media.Ocr</code>) viene eseguito interamente in locale e senza rete in due soli casi: (1) al termine di una registrazione, esclusivamente su piccoli ritagli attorno ai clic privi di etichetta UI Automation (mai sulle aree di contenuto di editor o documenti, con filtro locale anti-PII) per completare il nome dei pulsanti; e (2) quando l'utente avvia manualmente <em>Controlla privacy</em> in Acta Studio per proporre riquadri rivedibili su possibili dati sensibili (email, IBAN, codici fiscali, partite IVA, carte, password). Al salvataggio del file esportato, le aree oscurate subiscono una riduzione irreversibile dei pixel, così il contenuto coperto non resta recuperabile nell'output.</li>
+      <li><strong>OCR locale su dispositivo (Windows OCR):</strong> il motore integrato di Windows (<code>Windows.Media.Ocr</code>) viene eseguito interamente in locale e senza rete in due soli casi: (1) al termine di una registrazione, esclusivamente su piccoli ritagli attorno ai clic privi di etichetta UI Automation (mai sulle aree di contenuto di editor o documenti, con filtro locale anti-PII) per completare il nome dei pulsanti; e (2) quando l'utente avvia manualmente <em>Controlla privacy</em> in Acta Studio per proporre riquadri rivedibili su possibili dati sensibili (email, IBAN, codici fiscali, partite IVA, carte, password). Al salvataggio del file esportato, le aree oscurate vengono coperte in modo irreversibile con barra nera piena (oppure con riduzione irreversibile dei pixel nella modalità sfocatura), così il contenuto coperto non resta recuperabile nell'output.</li>
     </ul>
     <div class="note-box">
       <strong>Responsabilità di revisione:</strong> gli screenshot riflettono ciò che è visibile sullo schermo durante la registrazione e il controllo privacy automatico è uno strumento di supporto. Prima di condividere un documento esportato, verifica sempre che tutti i dati riservati siano oscurati come desideri.
@@ -331,7 +331,7 @@
   <section class="card" id="en" lang="en">
     <span class="eyebrow">Local application · No data collection</span>
     <h1>Privacy Policy - Acta</h1>
-    <p class="meta"><strong>Last updated:</strong> December 7, 2026 &nbsp;·&nbsp; <strong>Developer:</strong> Nicola Inzerillo &nbsp;·&nbsp; <strong>Application:</strong> Acta (Windows Desktop / Microsoft Store)</p>
+    <p class="meta"><strong>Last updated:</strong> December 12, 2026 &nbsp;·&nbsp; <strong>Developer:</strong> Nicola Inzerillo &nbsp;·&nbsp; <strong>Application:</strong> Acta (Windows Desktop / Microsoft Store)</p>
 
     <div class="summary-grid">
       <div class="summary-item">
@@ -372,7 +372,7 @@
     <ul>
       <li><strong>Screen capture and Accessibility (UI Automation):</strong> only while a user-initiated recording session is active (indicated by the floating toolbar), Acta captures screenshots of the active display on clicks or when manually triggered by the user (camera button or <code>Alt+Shift+C</code>), and queries Windows UI Automation locally to read accessible control labels where available so step instructions can be drafted automatically.</li>
       <li><strong>No free-text keystroke recording:</strong> Acta never records typed text or passwords; it captures only mouse interactions and command shortcuts (such as <code>Ctrl+C</code> or <code>Enter</code>).</li>
-      <li><strong>On-device OCR (Windows OCR):</strong> the built-in Windows OCR engine (<code>Windows.Media.Ocr</code>) runs strictly locally with no network access in two situations only: (1) right after stopping a recording, strictly on small cropped regions around clicks where UI Automation returned no label (never on document or editor content areas, protected by a local anti-PII filter) to recover button labels; and (2) when you manually run <em>Privacy check</em> in Acta Studio to propose reviewable redaction boxes for potentially sensitive data (emails, IBANs, tax IDs, payment cards, labeled secrets). Upon export, redacted areas undergo irreversible pixel downsampling so covered content cannot be recovered from the output file.</li>
+      <li><strong>On-device OCR (Windows OCR):</strong> the built-in Windows OCR engine (<code>Windows.Media.Ocr</code>) runs strictly locally with no network access in two situations only: (1) right after stopping a recording, strictly on small cropped regions around clicks where UI Automation returned no label (never on document or editor content areas, protected by a local anti-PII filter) to recover button labels; and (2) when you manually run <em>Privacy check</em> in Acta Studio to propose reviewable redaction boxes for potentially sensitive data (emails, IBANs, tax IDs, payment cards, labeled secrets). Upon export, redacted areas are permanently overwritten with an irreversible solid black bar (or irreversible pixel downsampling when blur mode is chosen) so covered content cannot be recovered from the output file.</li>
     </ul>
     <div class="note-box">
       <strong>User review notice:</strong> captured screenshots contain whatever is visible on screen during recording, and automated sensitive-data detection is provided as an assistive check. Always review exported documents before sharing them.
