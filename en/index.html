@@ -26,7 +26,7 @@
   "name": "Acta - Offline Step Recorder",
   "operatingSystem": "Windows 10, Windows 11",
   "applicationCategory": "BusinessApplication",
-  "softwareVersion": "2.4.0",
+  "softwareVersion": "2.4.2",
   "isAccessibleForFree": true,
   "offers": {
     "@type": "Offer",
@@ -489,6 +489,27 @@
     line-height: 1.62;
     color: var(--text);
   }
+  .ai-ready-card {
+    margin-top: 20px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent);
+    border-radius: 12px;
+    padding: 22px 24px;
+    box-shadow: var(--shadow-sm);
+  }
+  .ai-ready-card h3 {
+    margin: 0 0 8px;
+    font-size: 16.5px;
+    line-height: 1.35;
+    color: var(--text-strong);
+  }
+  .ai-ready-card p {
+    margin: 0;
+    font-size: 14.5px;
+    line-height: 1.62;
+    color: var(--text);
+  }
 
   /* Transparency 2x2 */
   .facts-grid {
@@ -742,7 +763,7 @@
         <a class="btn btn-secondary" href="#how-it-works">How it works</a>
       </div>
       <p class="release-note">
-        Version 2.4 for Windows 10 &amp; 11 (64-bit) · Free on Microsoft Store or via <code>winget install 9P443JRN4420</code>.
+        Version 2.4.2 for Windows 10 &amp; 11 (64-bit) · Free on Microsoft Store or via <code>winget install 9P443JRN4420</code>.
       </p>
     </div>
   </section>
@@ -815,6 +836,14 @@
           </p>
         </article>
       </div>
+
+      <aside class="ai-ready-card" aria-label="Optional AI-ready workflow">
+        <span class="step-num">OPTIONAL · AI-READY WORKFLOW</span>
+        <h3>Need a richer manual? Drop the <code>.docx</code> into your AI — with sensitive data already redacted.</h3>
+        <p>
+          Acta itself stays 100% offline with zero cloud connections. Because it exports clean <code>.docx</code> and Markdown files with real screenshots and solid black redaction bars permanently baked into the pixels, you can hand the draft to Gemini, ChatGPT, Claude, or Copilot to expand it with context, prerequisites, and formatting — without hallucinated clicks or leaked confidential data.
+        </p>
+      </aside>
     </div>
   </section>
 
