@@ -944,6 +944,7 @@
     <span>© 2026 Nicola Inzerillo · Acta</span>
     <div class="footer-links">
       <a href="en/">English</a>
+      <a id="footerPsr" href="alternativa-registrazione-azioni-windows/" data-i18n="footer_psr">Confronto con psr.exe</a>
       <a href="privacy.html" data-i18n="footer_privacy">Informativa sulla privacy (IT / EN)</a>
       <a href="https://github.com/nicolainzerillo/acta-site/issues" target="_blank" rel="noopener noreferrer" data-i18n="footer_issues">Segnalazioni (GitHub)</a>
       <a id="footerMailto" href="mailto:inzerillo.nicola@gmail.com" data-i18n="footer_contact">Email</a>
@@ -1017,6 +1018,7 @@
       faq3_a: 'Apri <strong>Info</strong> in basso a destra su Acta Home e clicca <strong>Copia info di sistema</strong> (copia solo versione, Windows, monitor e stato OCR - nessun dato personale). Se si è verificato un errore, puoi anche consultare i log locali in <strong>Info -&gt; Diagnostica</strong> (<code>%LOCALAPPDATA%\\Acta\\logs</code>).',
       faq4_q: "Come gestisco i dati del controllo privacy?",
       faq4_a: 'In Acta Studio puoi sempre aggiungere o rimuovere manualmente qualsiasi riquadro con <strong>Oscura dato</strong> e, con un clic su un riquadro oscurato, scegliere tra <strong>Barra nera</strong> (irreversibile) o <strong>Sfocatura</strong>. Per aiutarci a migliorare il rilevamento, segnalaci solo il <em>formato</em> del dato (es. <code>AB-123456</code>), mai dati reali o screenshot riservati.',
+      footer_psr: "Confronto con psr.exe",
       footer_privacy: "Informativa sulla privacy (IT / EN)",
       footer_issues: "Segnalazioni (GitHub)",
       footer_contact: "Email",
@@ -1107,6 +1109,7 @@
       faq3_a: 'Click <strong>Info</strong> in the bottom-right corner of Acta Home and choose <strong>Copy system info</strong> (copies only app version, Windows build, display layout, and OCR status - no personal data). If an error occurred, local logs are under <strong>Info -&gt; Diagnostics</strong> (<code>%LOCALAPPDATA%\\Acta\\logs</code>).',
       faq4_q: "What if Privacy check misses or flags a field?",
       faq4_a: 'In Acta Studio you can always add or remove redaction boxes manually with <strong>Redact data</strong> and click any box to switch between an irreversible <strong>Solid bar</strong> and <strong>Blur</strong>. To help improve detection, report only the data <em>format</em> (e.g. <code>AB-123456</code>), never real personal data or confidential screenshots.',
+      footer_psr: "psr.exe alternative",
       footer_privacy: "Privacy Policy (IT / EN)",
       footer_issues: "Issues (GitHub)",
       footer_contact: "Email",
@@ -1300,6 +1303,13 @@
     document.querySelectorAll('a[href^="privacy.html"]').forEach(a => {
       a.setAttribute("href", privHash);
     });
+    const footerPsr = document.getElementById("footerPsr");
+    if (footerPsr) {
+      footerPsr.setAttribute(
+        "href",
+        lang === "en" ? "en/windows-steps-recorder-alternative/" : "alternativa-registrazione-azioni-windows/"
+      );
+    }
     if (t.mailto_href) {
       ["btnMailto", "footerMailto"].forEach(id => {
         const el = document.getElementById(id);

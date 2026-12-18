@@ -16,6 +16,20 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://nicolainzerillo.github.io/acta-site/en/" />
   </url>
   <url>
+    <loc>https://nicolainzerillo.github.io/acta-site/alternativa-registrazione-azioni-windows/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <xhtml:link rel="alternate" hreflang="it" href="https://nicolainzerillo.github.io/acta-site/alternativa-registrazione-azioni-windows/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://nicolainzerillo.github.io/acta-site/en/windows-steps-recorder-alternative/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nicolainzerillo.github.io/acta-site/en/windows-steps-recorder-alternative/" />
+  </url>
+  <url>
+    <loc>https://nicolainzerillo.github.io/acta-site/en/windows-steps-recorder-alternative/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <xhtml:link rel="alternate" hreflang="it" href="https://nicolainzerillo.github.io/acta-site/alternativa-registrazione-azioni-windows/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://nicolainzerillo.github.io/acta-site/en/windows-steps-recorder-alternative/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nicolainzerillo.github.io/acta-site/en/windows-steps-recorder-alternative/" />
+  </url>
+  <url>
     <loc>https://nicolainzerillo.github.io/acta-site/privacy.html</loc>
     <lastmod>2026-12-12</lastmod>
   </url>

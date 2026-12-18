@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light dark">
+<title>Free Offline Alternative to Windows Steps Recorder (psr.exe) on Windows 11 — Acta</title>
+<meta name="description" content="Microsoft deprecated Windows Steps Recorder (psr.exe). Acta is a free, 100% offline Windows 10 & 11 replacement with Zero-Keylogger capture, local permanent black-box redaction, and native PDF, Word (.docx), HTML & Markdown export.">
+<link rel="canonical" href="https://nicolainzerillo.github.io/acta-site/en/windows-steps-recorder-alternative/">
+<link rel="alternate" hreflang="it" href="https://nicolainzerillo.github.io/acta-site/alternativa-registrazione-azioni-windows/">
+<link rel="alternate" hreflang="en" href="https://nicolainzerillo.github.io/acta-site/en/windows-steps-recorder-alternative/">
+<link rel="alternate" hreflang="x-default" href="https://nicolainzerillo.github.io/acta-site/en/windows-steps-recorder-alternative/">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="it_IT">
+<meta property="og:title" content="Free Offline Alternative to Windows Steps Recorder (psr.exe) — Acta">
+<meta property="og:description" content="Compare Windows Steps Recorder (psr.exe), cloud SOP SaaS tools, and Acta: 100% offline Windows 10 & 11 step recorder with local redaction and native PDF/Word/HTML/Markdown export.">
+<meta property="og:url" content="https://nicolainzerillo.github.io/acta-site/en/windows-steps-recorder-alternative/">
+<meta property="og:image" content="https://nicolainzerillo.github.io/acta-site/assets/og-acta.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "name": "Acta - Offline Step Recorder",
+      "operatingSystem": "Windows 10, Windows 11",
+      "applicationCategory": "BusinessApplication",
+      "softwareVersion": "2.4.2",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "Nicola Inzerillo"
+      },
+      "url": "https://nicolainzerillo.github.io/acta-site/en/",
+      "downloadUrl": "https://apps.microsoft.com/detail/9P443JRN4420",
+      "description": "Free, 100% offline replacement for Windows Steps Recorder (psr.exe) on Windows 10 & 11 with zero-keylogger capture, on-device permanent black-box redaction, and native PDF, Word (.docx), HTML & Markdown export."
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Why look for a Windows Steps Recorder (psr.exe) alternative?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Microsoft deprecated Windows Steps Recorder (psr.exe) in Windows 11 and displays a deprecation banner when launched. Its output is also limited to static MHTML files packed inside a ZIP archive, without editing, redaction, or PDF/Word export."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does Acta work 100% offline without an account or cloud upload?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Acta runs completely offline on Windows 10 and 11 (64-bit) with no sign-in, no telemetry, and no cloud uploads. Recordings, drafts, and exports stay strictly on your PC."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can Acta open legacy .mht files created by psr.exe?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Acta records new procedures directly into clean, editable sessions and exports standard A4 PDF, Word (.docx), standalone HTML, and Markdown (.zip) files instead of legacy MHTML."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How can IT teams install Acta via command line?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "You can install the Microsoft Store-signed package from Windows Terminal or PowerShell with winget install 9P443JRN4420, or download it directly from the Microsoft Store."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+  :root {
+    --bg: #F8FAFC;
+    --surface: #FFFFFF;
+    --surface-soft: #F1F5F9;
+    --border: #E2E8F0;
+    --border-strong: #CBD5E1;
+    --text: #334155;
+    --text-strong: #0F172A;
+    --muted: #64748B;
+    --accent: #2563EB;
+    --accent-hover: #1D4ED8;
+    --accent-soft: #EFF6FF;
+    --ok-bg: #ECFDF5;
+    --ok-fg: #065F46;
+    --warn-bg: #FFFBEB;
+    --warn-fg: #92400E;
+    --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
+    --shadow-md: 0 14px 36px rgba(15, 23, 42, 0.08);
+  }
+  :root[data-theme="dark"] {
+    --bg: #0B1120;
+    --surface: #111827;
+    --surface-soft: #1E293B;
+    --border: #1F2937;
+    --border-strong: #334155;
+    --text: #CBD5E1;
+    --text-strong: #F8FAFC;
+    --muted: #94A3B8;
+    --accent: #3B82F6;
+    --accent-hover: #60A5FA;
+    --accent-soft: rgba(59, 130, 246, 0.14);
+    --ok-bg: rgba(16, 185, 129, 0.14);
+    --ok-fg: #6EE7B7;
+    --warn-bg: rgba(245, 158, 11, 0.14);
+    --warn-fg: #FCD34D;
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
+    --shadow-md: 0 18px 44px rgba(0, 0, 0, 0.45);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: 'Segoe UI Variable Text', 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap {
+    max-width: 1020px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: var(--bg);
+    border-bottom: 1px solid var(--border);
+  }
+  .header-inner {
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: var(--text-strong);
+    font-weight: 700;
+    font-size: 16px;
+    letter-spacing: -0.01em;
+  }
+  .brand-mark {
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    background: linear-gradient(135deg, #3884FF 0%, #2563EB 52%, #172554 100%);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .nav-group {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+  .nav-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+  }
+  .nav-links a:hover { color: var(--text-strong); }
+  .header-controls {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .ctrl-btn {
+    height: 34px;
+    min-width: 34px;
+    padding: 0 10px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text-strong);
+    font: inherit;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+  }
+  .ctrl-btn:hover {
+    border-color: var(--border-strong);
+    background: var(--surface-soft);
+  }
+  .hero {
+    padding: 56px 0 36px;
+  }
+  .breadcrumb {
+    margin: 0 0 14px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .breadcrumb a {
+    color: var(--muted);
+    text-decoration: none;
+  }
+  .breadcrumb a:hover { color: var(--text-strong); text-decoration: underline; }
+  .eyebrow {
+    margin: 0 0 12px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--accent);
+  }
+  h1 {
+    margin: 0 0 16px;
+    max-width: 820px;
+    font-size: clamp(28px, 4vw, 40px);
+    line-height: 1.15;
+    letter-spacing: -0.025em;
+    color: var(--text-strong);
+  }
+  .lead {
+    margin: 0 0 26px;
+    max-width: 720px;
+    font-size: 16.5px;
+    line-height: 1.62;
+    color: var(--text);
+  }
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 11px 20px;
+    border-radius: 10px;
+    font-size: 14.5px;
+    font-weight: 600;
+    text-decoration: none;
+    border: 1px solid transparent;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+  }
+  .btn-primary {
+    background: var(--accent);
+    color: #FFFFFF;
+  }
+  .btn-primary:hover { background: var(--accent-hover); }
+  .btn-secondary {
+    background: var(--surface);
+    color: var(--text-strong);
+    border-color: var(--border-strong);
+  }
+  .btn-secondary:hover { background: var(--surface-soft); }
+  .release-note {
+    margin: 14px 0 0;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  code {
+    font-family: Consolas, ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 12.5px;
+    background: var(--surface-soft);
+    border: 1px solid var(--border);
+    color: var(--text-strong);
+    padding: 1px 5px;
+    border-radius: 5px;
+  }
+  .block {
+    padding: 40px 0;
+    border-top: 1px solid var(--border);
+  }
+  h2 {
+    margin: 0 0 8px;
+    font-size: clamp(21px, 2.6vw, 26px);
+    line-height: 1.25;
+    letter-spacing: -0.015em;
+    color: var(--text-strong);
+  }
+  .section-sub {
+    margin: 0 0 22px;
+    font-size: 15px;
+    color: var(--muted);
+    max-width: 720px;
+  }
+  .table-wrap {
+    overflow-x: auto;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    box-shadow: var(--shadow-sm);
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 680px;
+    font-size: 14px;
+  }
+  th, td {
+    text-align: left;
+    padding: 13px 16px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  thead th {
+    background: var(--surface-soft);
+    color: var(--text-strong);
+    font-weight: 650;
+    font-size: 13.5px;
+  }
+  tbody tr:last-child td { border-bottom: 0; }
+  td.col-feature {
+    font-weight: 600;
+    color: var(--text-strong);
+    width: 24%;
+  }
+  td.col-acta, th.col-acta {
+    background: var(--accent-soft);
+    color: var(--text-strong);
+  }
+  .pill {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 999px;
+  }
+  .pill-ok { background: var(--ok-bg); color: var(--ok-fg); }
+  .pill-warn { background: var(--warn-bg); color: var(--warn-fg); }
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 22px;
+    box-shadow: var(--shadow-sm);
+  }
+  .card h3 {
+    margin: 0 0 8px;
+    font-size: 16px;
+    color: var(--text-strong);
+  }
+  .card p {
+    margin: 0;
+    font-size: 14.3px;
+    line-height: 1.6;
+  }
+  .faq-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    align-items: start;
+  }
+  .faq-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px 20px;
+    box-shadow: var(--shadow-sm);
+  }
+  .faq-item summary {
+    list-style: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 14.5px;
+    font-weight: 600;
+    color: var(--text-strong);
+  }
+  .faq-item summary::-webkit-details-marker { display: none; }
+  .faq-item summary::after { content: "+"; color: var(--muted); font-size: 17px; }
+  .faq-item[open] summary::after { content: "-"; color: var(--accent); }
+  .faq-item p {
+    margin: 10px 0 0;
+    padding-top: 10px;
+    border-top: 1px solid var(--border);
+    font-size: 14px;
+    line-height: 1.6;
+  }
+  .cta-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent);
+    border-radius: 12px;
+    padding: 24px 26px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    box-shadow: var(--shadow-sm);
+  }
+  .cta-box p { margin: 4px 0 0; font-size: 14.5px; max-width: 580px; }
+  .site-footer {
+    border-top: 1px solid var(--border);
+    padding: 26px 0 38px;
+    font-size: 13.5px;
+    color: var(--muted);
+  }
+  .footer-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .footer-links { display: inline-flex; flex-wrap: wrap; gap: 18px; }
+  .site-footer a { color: var(--muted); text-decoration: none; }
+  .site-footer a:hover { color: var(--text-strong); text-decoration: underline; }
+  @media (max-width: 860px) {
+    .cards-grid, .faq-list { grid-template-columns: 1fr; }
+    .hero { padding: 40px 0 28px; }
+  }
+  @media (max-width: 620px) {
+    .wrap { padding: 0 18px; }
+    .nav-links { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../" aria-label="Acta Home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg width="18" height="18" viewBox="0 0 32 32" fill="none">
+          <polygon points="14.4,6.4 17.6,6.4 25.5,24.8 21.2,24.8 16,12 10.8,24.8 6.5,24.8" fill="#FFFFFF"/>
+          <circle cx="16" cy="21.4" r="3.2" fill="#F43F5E"/>
+        </svg>
+      </span>
+      <span>Acta</span>
+    </a>
+
+    <div class="nav-group">
+      <nav class="nav-links" aria-label="Navigation">
+        <a href="#comparison">Comparison</a>
+        <a href="#why-acta">Why Acta</a>
+        <a href="#faq">FAQ</a>
+        <a href="../">Overview</a>
+      </nav>
+      <div class="header-controls">
+        <a class="ctrl-btn" href="../../alternativa-registrazione-azioni-windows/" aria-label="Versione italiana">IT</a>
+        <button type="button" class="ctrl-btn" id="themeToggle" aria-label="Switch theme" title="Switch theme"></button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <p class="breadcrumb"><a href="../">Acta</a> / Windows Steps Recorder Alternative</p>
+      <p class="eyebrow">Windows 10 &amp; 11 · 100% Offline · Free</p>
+      <h1>A free, 100% offline alternative to Windows Steps Recorder (<code>psr.exe</code>).</h1>
+      <p class="lead">
+        Microsoft has deprecated Windows Steps Recorder in Windows 11, leaving IT teams, helpdesks, and office users with either legacy <code>.mht</code> dumps or cloud SaaS subscriptions.
+        <strong>Acta</strong> keeps everything on your PC: it records clicks and screenshots natively, lets you redact sensitive fields permanently offline, and exports clean PDF, Word (<code>.docx</code>), HTML, and Markdown guides.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="https://apps.microsoft.com/detail/9P443JRN4420" target="_blank" rel="noopener noreferrer">
+          <svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><rect x="1" y="1" width="6.3" height="6.3" rx="0.8"/><rect x="8.7" y="1" width="6.3" height="6.3" rx="0.8"/><rect x="1" y="8.7" width="6.3" height="6.3" rx="0.8"/><rect x="8.7" y="8.7" width="6.3" height="6.3" rx="0.8"/></svg>
+          <span>Get Acta from Microsoft Store</span>
+        </a>
+        <a class="btn btn-secondary" href="../#preview">Watch 44s Demo</a>
+      </div>
+      <p class="release-note">
+        Version 2.4.2 (64-bit) · Also available via <code>winget install 9P443JRN4420</code> · No account required.
+      </p>
+    </div>
+  </section>
+
+  <section class="block" id="comparison">
+    <div class="wrap">
+      <h2>Side-by-side comparison</h2>
+      <p class="section-sub">How Acta compares with the deprecated built-in Windows Steps Recorder (<code>psr.exe</code>) and typical cloud-based SOP recorders.</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Capability</th>
+              <th>Windows Steps Recorder (<code>psr.exe</code>)</th>
+              <th>Cloud SOP SaaS (e.g. Scribe / Tango)</th>
+              <th class="col-acta">Acta (Offline Step Recorder)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="col-feature">Windows 11 status</td>
+              <td><span class="pill pill-warn">Deprecated</span></td>
+              <td>Active</td>
+              <td class="col-acta"><span class="pill pill-ok">Active (Win 10 &amp; 11 x64)</span></td>
+            </tr>
+            <tr>
+              <td class="col-feature">100% offline &amp; no account</td>
+              <td>Yes</td>
+              <td>No (cloud login &amp; uploads)</td>
+              <td class="col-acta"><strong>Yes</strong> — zero cloud, zero telemetry</td>
+            </tr>
+            <tr>
+              <td class="col-feature">Desktop apps, ERP &amp; browsers</td>
+              <td>Yes (basic click logs)</td>
+              <td>Browser-first (desktop often paid)</td>
+              <td class="col-acta"><strong>Yes</strong> — native Win32/UIA + local Windows OCR</td>
+            </tr>
+            <tr>
+              <td class="col-feature">Keystroke privacy</td>
+              <td>Does not log typed text</td>
+              <td>Varies by product / plan</td>
+              <td class="col-acta"><strong>Zero-Keylogger by design</strong> (shortcuts only)</td>
+            </tr>
+            <tr>
+              <td class="col-feature">Sensitive data redaction</td>
+              <td>None</td>
+              <td>Cloud-side / paid tier</td>
+              <td class="col-acta"><strong>On-device OCR helper</strong> + irreversible solid black bar baked into pixels</td>
+            </tr>
+            <tr>
+              <td class="col-feature">Editing, Smart Zoom &amp; callouts</td>
+              <td>None (static dump)</td>
+              <td>Web editor</td>
+              <td class="col-acta"><strong>Local Acta Studio</strong> — edit text, notes, Smart Zoom, numbered callouts</td>
+            </tr>
+            <tr>
+              <td class="col-feature">Export formats</td>
+              <td><code>.mht</code> inside <code>.zip</code></td>
+              <td>Hosted link / PDF (often paid)</td>
+              <td class="col-acta"><strong>A4 PDF</strong>, <strong>Word (<code>.docx</code>)</strong>, standalone <strong>HTML</strong>, <strong>Markdown (<code>.zip</code>)</strong></td>
+            </tr>
+            <tr>
+              <td class="col-feature">Price</td>
+              <td>Free (deprecated)</td>
+              <td>Freemium / recurring subscription</td>
+              <td class="col-acta"><strong>Free</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="why-acta">
+    <div class="wrap">
+      <h2>Built for real Windows workflows — without leaving your PC</h2>
+      <p class="section-sub">Designed for IT support teams, consultants, trainers, and public offices that cannot upload internal screens to third-party servers.</p>
+
+      <div class="cards-grid">
+        <article class="card">
+          <h3>Readable guides instead of <code>.mht</code> dumps</h3>
+          <p>
+            Instead of unreadable MHTML files, Acta drafts clear step descriptions from Windows UI Automation and local Windows OCR, complete with Smart Zoom and numbered callouts, ready to send as an A4 PDF, single-file HTML, or editable <code>.docx</code>.
+          </p>
+        </article>
+
+        <article class="card">
+          <h3>Local redaction before sharing</h3>
+          <p>
+            Acta's built-in Privacy Check runs offline using Windows OCR to flag potential emails, IBANs, tax IDs, phone numbers, and secrets. Approved boxes are permanently baked as solid black bars into exported images (always review before sharing).
+          </p>
+        </article>
+
+        <article class="card">
+          <h3>Clean foundation if you use workplace AI</h3>
+          <p>
+            Acta never connects to any AI service. If your team already uses Copilot, Gemini, or ChatGPT to expand documentation, you can redact confidential fields locally first and hand over a clean <code>.docx</code> based on actual screenshots and steps.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="faq">
+    <div class="wrap">
+      <h2>Frequently asked questions</h2>
+      <p class="section-sub">Practical details on replacing <code>psr.exe</code>, system security boundaries, and deployment.</p>
+
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>Why replace Windows Steps Recorder (psr.exe)?</summary>
+          <p>
+            Microsoft deprecated Steps Recorder in Windows 11 and no longer updates it. Its legacy <code>.mht</code> archive format is awkward to open in modern browsers and offers no editing, redaction, or PDF/Word export.
+          </p>
+        </details>
+        <details class="faq-item">
+          <summary>Does Acta require Administrator rights or internet access?</summary>
+          <p>
+            No. Acta runs as a standard user (<code>asInvoker</code>) and works completely offline. It respects Windows UIPI boundaries, meaning elevated Administrator windows are intentionally not intercepted.
+          </p>
+        </details>
+        <details class="faq-item">
+          <summary>Can Acta open legacy <code>.mht</code> files from <code>psr.exe</code>?</summary>
+          <p>
+            No. Acta creates new editable local sessions (stored in <code>~/Acta_SOP</code> by default) and exports clean standard PDF, Word (<code>.docx</code>), standalone HTML, and Markdown files instead of legacy MHTML.
+          </p>
+        </details>
+        <details class="faq-item">
+          <summary>How can IT teams install Acta with WinGet?</summary>
+          <p>
+            Run <code>winget install 9P443JRN4420</code> in Windows Terminal or PowerShell to install the Microsoft Store-signed package directly, with no third-party installer wrappers.
+          </p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap">
+      <div class="cta-box">
+        <div>
+          <h2>Ready to replace <code>psr.exe</code>?</h2>
+          <p>Install Acta free from the Microsoft Store or explore screenshots, demo video, and full privacy documentation.</p>
+        </div>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="https://apps.microsoft.com/detail/9P443JRN4420" target="_blank" rel="noopener noreferrer">Download on Microsoft Store</a>
+          <a class="btn btn-secondary" href="../">Explore Acta Overview</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <span>© 2026 Nicola Inzerillo · Acta</span>
+    <div class="footer-links">
+      <a href="../">Overview (EN)</a>
+      <a href="../../alternativa-registrazione-azioni-windows/">Versione italiana</a>
+      <a href="../../privacy.html#en">Privacy Policy</a>
+      <a href="https://github.com/nicolainzerillo/acta-site/issues" target="_blank" rel="noopener noreferrer">Issues (GitHub)</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  const MOON_SVG = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+  const SUN_SVG = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><line x1="12" y1="2" x2="12" y2="5"/><line x1="12" y1="19" x2="12" y2="22"/><line x1="4.22" y1="4.22" x2="6.34" y2="6.34"/><line x1="17.66" y1="17.66" x2="19.78" y2="19.78"/><line x1="2" y1="12" x2="5" y2="12"/><line x1="19" y1="12" x2="22" y2="12"/><line x1="4.22" y1="19.78" x2="6.34" y2="17.66"/><line x1="17.66" y1="6.34" x2="19.78" y2="4.22"/></svg>';
+  const root = document.documentElement;
+  const btn = document.getElementById("themeToggle");
+  let theme = "light";
+  try {
+    const saved = localStorage.getItem("acta_site_theme");
+    if (saved === "light" || saved === "dark") theme = saved;
+    else if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) theme = "dark";
+  } catch (_) {}
+  function apply() {
+    root.setAttribute("data-theme", theme);
+    btn.innerHTML = theme === "dark" ? SUN_SVG : MOON_SVG;
+  }
+  btn.addEventListener("click", () => {
+    theme = theme === "dark" ? "light" : "dark";
+    try { localStorage.setItem("acta_site_theme", theme); } catch (_) {}
+    apply();
+  });
+  apply();
+})();
+</script>
+</body>
+</html>
