@@ -214,6 +214,19 @@
     border-color: var(--border-strong);
     background: var(--surface-soft);
   }
+  .header-cta {
+    height: 34px;
+    padding: 0 13px;
+    border-radius: 8px;
+    background: var(--accent);
+    color: #FFFFFF;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+  }
+  .header-cta:hover { background: var(--accent-hover); }
   .hero {
     padding: 56px 0 36px;
   }
@@ -291,6 +304,8 @@
   .release-note a:hover {
     color: var(--accent);
   }
+  h1 code { font-size: 0.86em; padding: 1px 8px; border-radius: 8px; }
+  h2 code { font-size: 0.88em; }
   code {
     font-family: Consolas, ui-monospace, SFMono-Regular, Menlo, monospace;
     font-size: 12.5px;
@@ -476,11 +491,13 @@
         <a href="#confronto">Confronto</a>
         <a href="#perche-acta">Perché Acta</a>
         <a href="#faq">FAQ</a>
+        <a href="../changelog.html">Novità</a>
         <a href="../">Panoramica</a>
       </nav>
       <div class="header-controls">
         <a class="ctrl-btn" href="../en/windows-steps-recorder-alternative/" aria-label="English version">EN</a>
         <button type="button" class="ctrl-btn" id="themeToggle" aria-label="Cambia tema" title="Cambia tema"></button>
+        <a class="header-cta" href="../#scarica">Scarica</a>
       </div>
     </div>
   </div>
@@ -501,6 +518,7 @@
           <svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><rect x="1" y="1" width="6.3" height="6.3" rx="0.8"/><rect x="8.7" y="1" width="6.3" height="6.3" rx="0.8"/><rect x="1" y="8.7" width="6.3" height="6.3" rx="0.8"/><rect x="8.7" y="8.7" width="6.3" height="6.3" rx="0.8"/></svg>
           <span>Scarica Acta da Microsoft Store</span>
         </a>
+        <a class="btn btn-secondary" href="../examples/guida-esempio-it.html" target="_blank" rel="noopener noreferrer">Apri guida d'esempio ↗</a>
         <a class="btn btn-secondary" href="../#interfaccia">Guarda la demo (44s)</a>
       </div>
       <p class="release-note">
@@ -661,9 +679,10 @@
 
 <footer class="site-footer">
   <div class="wrap footer-inner">
-    <span>© 2026 Nicola Inzerillo · Acta</span>
+    <span>© 2026 Nicola Inzerillo · Acta v2.4.3</span>
     <div class="footer-links">
       <a href="../">Panoramica (IT)</a>
+      <a href="../changelog.html">Novità</a>
       <a href="../en/windows-steps-recorder-alternative/">English version</a>
       <a href="../privacy.html#it">Informativa sulla privacy</a>
       <a href="https://github.com/nicolainzerillo/acta-site/issues" target="_blank" rel="noopener noreferrer">Segnalazioni (GitHub)</a>

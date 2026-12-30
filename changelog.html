@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light dark">
+<title>Novità e cronologia versioni — Acta</title>
+<meta name="description" content="Cronologia completa delle versioni di Acta — Offline Step Recorder per Windows 10 e 11: nuove funzioni, miglioramenti OCR, motore narrativo e sicurezza.">
+<link rel="canonical" href="https://nicolainzerillo.github.io/acta-site/changelog.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<style>
+  :root {
+    --bg: #F8FAFC;
+    --surface: #FFFFFF;
+    --surface-soft: #F1F5F9;
+    --border: #E2E8F0;
+    --border-strong: #CBD5E1;
+    --text: #334155;
+    --text-strong: #0F172A;
+    --muted: #64748B;
+    --accent: #2563EB;
+    --accent-hover: #1D4ED8;
+    --accent-soft: #EFF6FF;
+    --accent-border: #BFDBFE;
+    --header-bg: rgba(248, 250, 252, 0.88);
+    --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
+  }
+  :root[data-theme="dark"] {
+    --bg: #0B1120;
+    --surface: #111827;
+    --surface-soft: #172033;
+    --border: #1F2937;
+    --border-strong: #334155;
+    --text: #CBD5E1;
+    --text-strong: #F8FAFC;
+    --muted: #94A3B8;
+    --accent: #3B82F6;
+    --accent-hover: #60A5FA;
+    --accent-soft: rgba(59, 130, 246, 0.14);
+    --accent-border: rgba(96, 165, 250, 0.34);
+    --header-bg: rgba(11, 17, 32, 0.88);
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.28);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: 'Segoe UI Variable Text', 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.62;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 0 24px; }
+  .site-header {
+    position: sticky; top: 0; z-index: 40;
+    background: var(--header-bg);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+  }
+  .header-inner {
+    height: 62px; display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  }
+  .brand {
+    display: inline-flex; align-items: center; gap: 10px; text-decoration: none;
+    color: var(--text-strong); font-weight: 700; font-size: 17px; letter-spacing: -0.015em;
+  }
+  .brand-mark {
+    width: 30px; height: 30px; border-radius: 8px;
+    background: linear-gradient(135deg, #3884FF 0%, #2563EB 52%, #172554 100%);
+    display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .header-controls { display: inline-flex; align-items: center; gap: 8px; }
+  .ctrl-btn {
+    height: 32px; min-width: 32px; padding: 0 10px; border-radius: 8px;
+    border: 1px solid var(--border); background: var(--surface); color: var(--text);
+    font: inherit; font-size: 12.5px; font-weight: 600;
+    display: inline-flex; align-items: center; justify-content: center;
+    cursor: pointer; text-decoration: none;
+  }
+  .ctrl-btn:hover { border-color: var(--border-strong); color: var(--text-strong); }
+  .btn-dl {
+    height: 32px; padding: 0 13px; border-radius: 8px; background: var(--accent); color: #FFFFFF;
+    font-size: 13px; font-weight: 600; text-decoration: none;
+    display: inline-flex; align-items: center;
+  }
+  .btn-dl:hover { background: var(--accent-hover); }
+
+  main { padding: 48px 0 64px; }
+  .back-link {
+    display: inline-flex; align-items: center; gap: 6px; font-size: 13.5px;
+    color: var(--muted); text-decoration: none; margin-bottom: 16px;
+  }
+  .back-link:hover { color: var(--accent); }
+  h1 {
+    margin: 0 0 10px; font-size: clamp(26px, 3.6vw, 34px);
+    letter-spacing: -0.025em; color: var(--text-strong); line-height: 1.18;
+  }
+  .lead { margin: 0 0 36px; font-size: 15.5px; color: var(--muted); max-width: 640px; }
+
+  .release {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+    padding: 24px 26px; margin-bottom: 18px; box-shadow: var(--shadow-sm);
+  }
+  .release-head {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 10px; margin-bottom: 12px; padding-bottom: 12px; border-bottom: 1px solid var(--border);
+  }
+  .release-ver {
+    display: inline-flex; align-items: center; gap: 10px;
+  }
+  .ver-badge {
+    display: inline-block; padding: 3px 10px; border-radius: 999px;
+    background: var(--accent-soft); border: 1px solid var(--accent-border);
+    color: var(--accent); font-size: 13px; font-weight: 700;
+  }
+  .release h2 {
+    margin: 0; font-size: 17.5px; color: var(--text-strong); letter-spacing: -0.015em;
+  }
+  .release-date { font-size: 13px; color: var(--muted); font-weight: 500; }
+  .release ul { margin: 0; padding-left: 20px; }
+  .release li { margin: 7px 0; font-size: 14.5px; color: var(--text); }
+  .release strong { color: var(--text-strong); }
+  code {
+    font-family: Consolas, ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 12.5px; background: var(--surface-soft); border: 1px solid var(--border);
+    color: var(--text-strong); padding: 1px 5px; border-radius: 5px;
+  }
+  .site-footer {
+    border-top: 1px solid var(--border); padding: 24px 0 36px;
+    font-size: 13.5px; color: var(--muted);
+  }
+  .footer-inner {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+  }
+  .footer-links { display: inline-flex; gap: 16px; flex-wrap: wrap; }
+  .site-footer a { color: var(--muted); text-decoration: none; }
+  .site-footer a:hover { color: var(--text-strong); text-decoration: underline; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" id="brandHome" href="./" aria-label="Acta">
+      <span class="brand-mark" aria-hidden="true">
+        <svg width="18" height="18" viewBox="0 0 32 32" fill="none">
+          <polygon points="14.4,6.4 17.6,6.4 25.5,24.8 21.2,24.8 16,12 10.8,24.8 6.5,24.8" fill="#FFFFFF"/>
+          <circle cx="16" cy="21.4" r="3.2" fill="#F43F5E"/>
+        </svg>
+      </span>
+      <span>Acta</span>
+    </a>
+    <div class="header-controls">
+      <button type="button" class="ctrl-btn" id="langToggle">EN</button>
+      <button type="button" class="ctrl-btn" id="themeToggle" aria-label="Cambia tema"></button>
+      <a class="btn-dl" id="headerDl" href="./#scarica">Scarica</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div id="content-it">
+    <a class="back-link" href="./">← Torna alla pagina principale</a>
+    <h1>Cronologia delle versioni</h1>
+    <p class="lead">Acta viene aggiornato in modo continuo e trasparente. Qui trovi le novità principali di ogni rilascio su Microsoft Store e Portable.</p>
+
+    <article class="release">
+      <div class="release-head">
+        <div class="release-ver">
+          <span class="ver-badge">v2.4.3</span>
+          <h2>Motore Narrativo, pulizia automatica e Revisione guidata</h2>
+        </div>
+        <span class="release-date">Dicembre 2026</span>
+      </div>
+      <ul>
+        <li><strong>Riconoscimento Web App:</strong> distingue la web app attiva nel browser (es. Outlook Web, Portale NoiPA, gestionali intranet) al posto del generico «Microsoft Edge».</li>
+        <li><strong>Pulizia automatica del rumore:</strong> rimuove clic a vuoto, banner cookie, finestre «Suggerimento del giorno», menu aperti e richiusi senza selezione e micro-drag accidentali.</li>
+        <li><strong>Accorpamento intelligente (Livello A &amp; B):</strong> fonde automaticamente clic+digitazione, percorsi menu (<code>Archivio → Esporta</code>), tendine, seleziona+copia e gruppi multi-azione sulla stessa schermata con badge ① ② ③ (sempre separabili in Studio).</li>
+        <li><strong>Revisione guidata in Acta Studio:</strong> il nuovo pill nella toolbar indica i soli passi incerti o ciechi da controllare prima di esportare, tagliando drasticamente il tempo di rifinitura.</li>
+        <li><strong>OCR e tastiera italiana:</strong> migliorata la riconciliazione OCR sui menu Electron/IDE e corretta la cattura di <code>Ctrl++</code> sulle tastiere italiane.</li>
+      </ul>
+    </article>
+
+    <article class="release">
+      <div class="release-head">
+        <div class="release-ver">
+          <span class="ver-badge">v2.4.2</span>
+          <h2>OCR «Zero Figuracce», Motore di Percorso e Cache Hover</h2>
+        </div>
+        <span class="release-date">Dicembre 2026</span>
+      </div>
+      <ul>
+        <li><strong>Pre-click Hover Cache:</strong> intercetta l'etichetta UIA anche sui menu dropdown rapidi che si chiudono in pochi millisecondi.</li>
+        <li><strong>OCR locale più preciso:</strong> eliminazione del doppio resize, inversione automatica su pulsanti scuri/colorati e filtro qualità anti-refusi.</li>
+        <li><strong>Nomi app Windows puliti:</strong> risoluzione dei nomi leggibili per app UWP/Store al posto degli ID tecnici di sistema.</li>
+        <li><strong>Firma discreta rimovibile:</strong> opzione in 1 clic in Studio per includere o togliere il piè di pagina «Creato in locale con Acta» da tutti i 4 formati.</li>
+      </ul>
+    </article>
+
+    <article class="release">
+      <div class="release-head">
+        <div class="release-ver">
+          <span class="ver-badge">v2.4.1</span>
+          <h2>Impaginazione PDF armonica (2–300 schermate) e miglioramenti RDP</h2>
+        </div>
+        <span class="release-date">Dicembre 2026</span>
+      </div>
+      <ul>
+        <li><strong>PDF A4 e stampa browser coerenti:</strong> immagini sempre intere dentro il foglio A4, larghezza uniforme sull'intero documento e zero titoli di sezione orfani, da 2 fino a 300+ passi.</li>
+        <li><strong>Desktop Remoto (RDP):</strong> risolti falsi micro-drag, false selezioni testo e false zone laterali all'interno delle sessioni RDP/VM.</li>
+        <li><strong>Controllo Privacy:</strong> eliminati falsi positivi telefonici sulle date+ora di Esplora File.</li>
+      </ul>
+    </article>
+
+    <article class="release">
+      <div class="release-head">
+        <div class="release-ver">
+          <span class="ver-badge">v2.4.0</span>
+          <h2>Barra nera irreversibile, richiami numerati nel testo e OCR post-stop</h2>
+        </div>
+        <span class="release-date">Dicembre 2026</span>
+      </div>
+      <ul>
+        <li><strong>Barra nera piena predefinita:</strong> l'oscuramento dei dati sensibili usa ora la barra nera irreversibile fusa nei pixel (commutabile in sfocatura al clic).</li>
+        <li><strong>Richiami numerati ① ②:</strong> i marker numerati sulle schermate si collegano ai badge inline nel testo in Studio, PDF, Word e HTML.</li>
+        <li><strong>Fallback OCR locale post-stop:</strong> recupera i nomi dei pulsanti anche su app legacy e sessioni opache dove UIA non espone etichette.</li>
+      </ul>
+    </article>
+
+    <article class="release">
+      <div class="release-head">
+        <div class="release-ver">
+          <span class="ver-badge">v2.2.x</span>
+          <h2>Prima pubblicazione su Microsoft Store, export Word (.docx) e Smart PII</h2>
+        </div>
+        <span class="release-date">Novembre 2026</span>
+      </div>
+      <ul>
+        <li><strong>Esportazione nativa in 4 formati:</strong> PDF A4 nativo, Word (<code>.docx</code>), guida HTML autonoma con checklist e archivio Markdown + immagini (<code>.zip</code>).</li>
+        <li><strong>Controllo privacy locale (IT + USA):</strong> rilevamento su dispositivo di email, IBAN, Codici Fiscali, P.IVA, SSN, EIN, carte di pagamento e token.</li>
+        <li><strong>Pacchetto firmato Microsoft Store (MSIX)</strong> e distribuzione Portable Zero-Admin.</li>
+      </ul>
+    </article>
+  </div>
+
+  <div id="content-en" hidden>
+    <a class="back-link" href="en/">← Back to home page</a>
+    <h1>Release Notes</h1>
+    <p class="lead">Acta is actively developed and updated on Microsoft Store and GitHub Releases. Here is what changed in each release.</p>
+
+    <article class="release">
+      <div class="release-head">
+        <div class="release-ver">
+          <span class="ver-badge">v2.4.3</span>
+          <h2>Narrative Engine, Noise Cleanup &amp; Guided Review</h2>
+        </div>
+        <span class="release-date">December 2026</span>
+      </div>
+      <ul>
+        <li><strong>Web App Resolver:</strong> identifies the active web app inside Edge/Chrome/Firefox instead of repeating generic browser names.</li>
+        <li><strong>Automatic noise cleanup:</strong> removes dead clicks, cookie banners, «Tip of the Day» popups, abandoned menu peeks, and accidental micro-drags.</li>
+        <li><strong>Smart step coalescing (Level A &amp; B):</strong> merges click+typing, menu breadcrumbs (<code>File → Export</code>), dropdown choices, select+copy, and same-screen form groups with numbered ① ② ③ badges (always reversible with Split in Studio).</li>
+        <li><strong>Guided Review in Acta Studio:</strong> a toolbar pill highlights only the few uncertain/blind steps to double-check before exporting.</li>
+        <li><strong>OCR &amp; international keyboards:</strong> improved dual-view OCR reconciliation on Electron/IDE menus and fixed <code>Ctrl++</code> shortcut capture on Italian/European layouts.</li>
+      </ul>
+    </article>
+
+    <article class="release">
+      <div class="release-head">
+        <div class="release-ver">
+          <span class="ver-badge">v2.4.2</span>
+          <h2>Zero-Gibberish OCR, Path Engine &amp; Hover Cache</h2>
+        </div>
+        <span class="release-date">December 2026</span>
+      </div>
+      <ul>
+        <li><strong>Pre-click Hover Cache:</strong> preserves accessible labels even on fast dropdown menus that close in milliseconds.</li>
+        <li><strong>Sharper on-device OCR:</strong> single-pass scaling, dark/colored button polarity inversion, and strict gibberish filtering.</li>
+        <li><strong>Clean UWP/Store app names:</strong> displays readable Windows app names instead of internal executable IDs.</li>
+        <li><strong>Removable export attribution:</strong> one-click toggle in Studio to keep or remove the subtle footer link across PDF, Word, HTML, and Markdown.</li>
+      </ul>
+    </article>
+
+    <article class="release">
+      <div class="release-head">
+        <div class="release-ver">
+          <span class="ver-badge">v2.4.1</span>
+          <h2>Harmonic A4 PDF Layout (2–300 screens) &amp; RDP Fixes</h2>
+        </div>
+        <span class="release-date">December 2026</span>
+      </div>
+      <ul>
+        <li><strong>Consistent A4 PDF &amp; browser print:</strong> every screenshot fits cleanly inside a single page with consistent width across the whole guide and zero orphaned headings, from 2 to 300+ steps.</li>
+        <li><strong>Remote Desktop (RDP) hardening:</strong> eliminated false micro-drags, false text selections, and false sidebar zones inside RDP/VM sessions.</li>
+        <li><strong>Privacy OCR fix:</strong> stopped flagging File Explorer date+time stamps as phone numbers.</li>
+      </ul>
+    </article>
+
+    <article class="release">
+      <div class="release-head">
+        <div class="release-ver">
+          <span class="ver-badge">v2.4.0</span>
+          <h2>Permanent Solid Black Bars, Inline Callouts &amp; Post-Stop OCR</h2>
+        </div>
+        <span class="release-date">December 2026</span>
+      </div>
+      <ul>
+        <li><strong>Irreversible solid black bars by default:</strong> sensitive areas are permanently baked into exported pixels (switchable to blur in one click).</li>
+        <li><strong>Numbered callouts ① ②:</strong> on-image numbered markers pair directly with inline text badges across Studio, PDF, Word, and HTML.</li>
+        <li><strong>On-device post-stop OCR fallback:</strong> recovers button labels on legacy desktop apps and opaque windows where UI Automation exposes no names.</li>
+      </ul>
+    </article>
+
+    <article class="release">
+      <div class="release-head">
+        <div class="release-ver">
+          <span class="ver-badge">v2.2.x</span>
+          <h2>Microsoft Store Launch, Native Word (.docx) &amp; Smart PII</h2>
+        </div>
+        <span class="release-date">November 2026</span>
+      </div>
+      <ul>
+        <li><strong>Four native offline export formats:</strong> A4 PDF, editable Word (<code>.docx</code>), standalone interactive HTML guide with checklist, and Markdown + images (<code>.zip</code>).</li>
+        <li><strong>On-device Privacy check (IT + US):</strong> detects emails, IBANs, tax IDs, SSN/EIN, payment cards, and secrets locally.</li>
+        <li><strong>Microsoft Store-signed MSIX</strong> package alongside Zero-Admin Portable ZIP builds.</li>
+      </ul>
+    </article>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <span>© 2026 Nicola Inzerillo · Acta</span>
+    <div class="footer-links">
+      <a id="footHome" href="./">Home</a>
+      <a id="footPrivacy" href="privacy.html">Privacy</a>
+      <a href="https://github.com/nicolainzerillo/acta-site/issues" target="_blank" rel="noopener noreferrer">GitHub Issues</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  const MOON = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+  const SUN = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><line x1="12" y1="2" x2="12" y2="5"/><line x1="12" y1="19" x2="12" y2="22"/><line x1="4.22" y1="4.22" x2="6.34" y2="6.34"/><line x1="17.66" y1="17.66" x2="19.78" y2="19.78"/><line x1="2" y1="12" x2="5" y2="12"/><line x1="19" y1="12" x2="22" y2="12"/><line x1="4.22" y1="19.78" x2="6.34" y2="17.66"/><line x1="17.66" y1="6.34" x2="19.78" y2="4.22"/></svg>';
+  const root = document.documentElement;
+  const langBtn = document.getElementById("langToggle");
+  const themeBtn = document.getElementById("themeToggle");
+  const itBox = document.getElementById("content-it");
+  const enBox = document.getElementById("content-en");
+  const brandHome = document.getElementById("brandHome");
+  const headerDl = document.getElementById("headerDl");
+  const footHome = document.getElementById("footHome");
+  const footPrivacy = document.getElementById("footPrivacy");
+
+  let lang = (location.hash === "#en" || new URLSearchParams(location.search).get("lang") === "en") ? "en" : "it";
+  let theme = "light";
+  try {
+    const saved = localStorage.getItem("acta_site_theme");
+    theme = (saved === "dark" || saved === "light") ? saved : (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+  } catch (_) {}
+
+  function apply() {
+    root.lang = lang;
+    root.setAttribute("data-theme", theme);
+    themeBtn.innerHTML = theme === "dark" ? SUN : MOON;
+    const isEn = lang === "en";
+    itBox.hidden = isEn;
+    enBox.hidden = !isEn;
+    langBtn.textContent = isEn ? "IT" : "EN";
+    document.title = isEn ? "Release Notes — Acta" : "Novità e cronologia versioni — Acta";
+    brandHome.href = isEn ? "en/" : "./";
+    footHome.href = isEn ? "en/" : "./";
+    headerDl.href = isEn ? "en/#download" : "./#scarica";
+    headerDl.textContent = isEn ? "Download" : "Scarica";
+    footPrivacy.href = isEn ? "privacy.html#en" : "privacy.html#it";
+  }
+
+  langBtn.addEventListener("click", () => { lang = lang === "it" ? "en" : "it"; apply(); });
+  themeBtn.addEventListener("click", () => {
+    theme = theme === "dark" ? "light" : "dark";
+    try { localStorage.setItem("acta_site_theme", theme); } catch (_) {}
+    apply();
+  });
+  apply();
+})();
+</script>
+</body>
+</html>
